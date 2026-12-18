@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Offline PPTX Viewer for Android - No Upload, No Account</title>
+  <meta name="description" content="Open .pptx files with no internet. DeckView renders slides on your phone, keeps decks in private app storage, and never uploads them. How it works." />
+  <link rel="canonical" href="https://highspeedstudios.space/deckview/offline-pptx-viewer/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#080E1B" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="HighSpeedStudios" />
+  <meta property="og:title" content="Offline PPTX Viewer for Android - No Upload, No Account" />
+  <meta property="og:description" content="Open .pptx files with no internet. DeckView renders slides on your phone, keeps decks in private app storage, and never uploads them. How it works." />
+  <meta property="og:url" content="https://highspeedstudios.space/deckview/offline-pptx-viewer/" />
+  <meta property="og:image" content="https://highspeedstudios.space/assets/deckview/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="DeckView - PPTX viewer and presenter for Android" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Offline PPTX Viewer for Android - No Upload, No Account" />
+  <meta name="twitter:description" content="Open .pptx files with no internet. DeckView renders slides on your phone, keeps decks in private app storage, and never uploads them. How it works." />
+  <meta name="twitter:image" content="https://highspeedstudios.space/assets/deckview/og.png" />
+  <link rel="icon" type="image/png" href="/assets/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <a href="/"><img class="brand-logo" src="/assets/HighSpeedStudios_logo.svg" alt="HighSpeedStudios" /></a>
+      <nav class="nav-links">
+        <div class="nav-dropdown">
+          <button class="nav-dropdown-btn" aria-haspopup="true" aria-expanded="false">Apps
+            <svg class="ico-dropdown" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="nav-dropdown-menu" role="menu">
+            <a href="/custom-tunnel.html" role="menuitem"><img src="/assets/custom_tunnel_icon.png" alt="" class="dd-icon" /> Custom Tunnel - AIO Tunnel VPN</a>
+            <a href="/pdfiles-merger.html" role="menuitem"><img src="/assets/pdfiles_merger.png" alt="" class="dd-icon" /> PDFiles Merger</a>
+            <a href="/onething-quran.html" role="menuitem"><img src="/assets/onething_quran.png" alt="" class="dd-icon" /> OneThing Quran</a>
+            <a href="/deckview/" role="menuitem"><img src="/assets/deckview/icon-192.png" alt="" class="dd-icon" /> DeckView - PPTX Viewer</a>
+          </div>
+        </div>
+        <a href="/#about">About</a>
+        <a href="/privacy-policy.html">Privacy</a>
+        <a target="_blank" rel="noopener noreferrer" href="https://play.google.com/store/apps/developer?id=HighSpeedStudios">Google Play</a>
+      </nav>
+    </div>
+  </header>
+
+<nav class="breadcrumbs" aria-label="Breadcrumb"><div class="container"><a href="/">HighSpeedStudios</a><span aria-hidden="true"> / </span><a href="/deckview/">DeckView</a><span aria-hidden="true"> / </span><span aria-current="page">An offline PPTX viewer that never uploads your slides</span></div></nav>
+  <section class="page-head">
+    <div class="container">
+      <h1>An offline PPTX viewer that never uploads your slides</h1>
+      <p class="standfirst">Most PowerPoint viewers assume a connection. DeckView does not: the file is parsed and drawn on the phone, so the deck you imported this morning still opens in airplane mode tonight.</p>
+      <p class="page-meta">By the HighSpeedStudios team, the developers of DeckView &middot; Updated <time datetime="2026-12-18">18 December 2026</time> &middot; <a href="/deckview/">About DeckView</a></p>
+      <div class="article">
+        <div class="answer"><p>DeckView is an offline PPTX viewer. It copies the file into private app storage and renders each slide locally, so opening, zooming, and presenting work with no internet. Only ads and the consent message use the network.</p></div>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <div class="article">
+        <div class="toc"><p>On this page</p><ol><li><a href="#why">Why offline matters</a></li><li><a href="#how">How local rendering works</a></li><li><a href="#stored">What is stored on the phone</a></li><li><a href="#internet">What still uses the internet</a></li><li><a href="#verify">Test it in airplane mode</a></li><li><a href="#permissions">Permissions and file access</a></li><li><a href="#compare">Offline vs cloud viewers</a></li><li><a href="#faq">Frequently asked questions</a></li></ol></div>
+        
+<h2 id="why">Why offline matters</h2>
+<p>Presentations are rarely opened in ideal conditions. You open them on a train, in a client's basement meeting room, at a conference where the Wi-Fi asks for a password nobody has, or on a phone with one bar of signal. A viewer that needs to fetch or convert the file first is a viewer that can fail at the worst moment.</p>
+<p>Privacy is the other half. A pitch deck, a legal document, or an internal report can be sensitive before it is public. Uploading it to a conversion service to read it on a phone is a poor trade.</p>
+
+<h2 id="how">How local rendering works</h2>
+<p>DeckView does not send the presentation anywhere. The pipeline is short:</p>
+<ol>
+  <li>You pick the .pptx with Android's system file picker (the Storage Access Framework). The app receives read access to that one file, not to your storage.</li>
+  <li>DeckView copies the file into its own private storage, so it opens quickly next time even if the original is moved or deleted.</li>
+  <li>The app parses the Office Open XML package: slides, text runs, shapes, images, tables, charts, theme colours, and relationships.</li>
+  <li>Each slide is drawn natively on the device at the size of the screen, which is why zooming in keeps the real detail instead of magnifying a preview image.</li>
+</ol>
+<p>There is no server round trip, no conversion queue, and no account. The same engine draws the thumbnails, the slide rail, and the fullscreen view.</p>
+
+<h2 id="stored">What is stored on the phone</h2>
+<ul>
+  <li><strong>The imported deck</strong> - a private copy in the app's storage, used for rendering.</li>
+  <li><strong>Thumbnails</strong> - cached slide images for the library and the rail.</li>
+  <li><strong>Library data</strong> - file name, slide count, size, and the last slide you viewed.</li>
+</ul>
+<p>None of this is uploaded. Removing a deck from the library deletes DeckView's copy but leaves your original file untouched. Clearing app data or uninstalling the app removes everything DeckView stored.</p>
+
+<h2 id="internet">What still uses the internet</h2>
+<p>DeckView is free and supported by advertising, so two things can use the network:</p>
+<ul>
+  <li><strong>Ads on the library screen.</strong> They never appear inside the viewer, over a slide, or between slides.</li>
+  <li><strong>The consent message.</strong> Where required, Google's User Messaging Platform asks for ad consent the first time. You can change the choice later in Settings.</li>
+</ul>
+<p>If the phone is offline, viewing and presenting continue to work. The app does not include its own analytics or crash-reporting SDK, and it does not send file names or slide content anywhere.</p>
+
+<h2 id="verify">Test it in airplane mode</h2>
+<p>You do not have to take this on trust. Run the test yourself:</p>
+<ol>
+  <li>Import a .pptx while connected, and open it once so the thumbnails render.</li>
+  <li>Turn on airplane mode.</li>
+  <li>Open the deck from the library, swipe through a few slides, zoom in, and enter fullscreen.</li>
+</ol>
+<p>Everything except the ads continues to work. That is the practical definition of an offline viewer.</p>
+<figure class="fig">
+  <img src="/assets/deckview/library.webp" width="540" height="1200" alt="DeckView library with imported decks stored locally on the phone" loading="lazy" decoding="async" />
+  <figcaption>Imported decks live in the library and open without a connection.</figcaption>
+</figure>
+
+<h2 id="permissions">Permissions and file access</h2>
+<p>DeckView uses Android's Storage Access Framework instead of broad storage permission. You choose the file, Android grants access to that file, and the app copies it. It does not scan your Downloads folder, your photos, or other apps' data.</p>
+<p>If a deck lives in a folder Android restricts, copy it to Downloads or Documents first. <a href="/deckview/pptx-wont-open-android/">The troubleshooting guide</a> covers this case.</p>
+
+<h2 id="compare">Offline vs cloud viewers</h2>
+<div class="table-wrap">
+<table class="cmp">
+  <thead><tr><th>&nbsp;</th><th>DeckView</th><th>Google Slides</th><th>Online converter</th></tr></thead>
+  <tbody>
+    <tr><td>Uploads the deck</td><td class="yes">No</td><td>Yes, to Drive</td><td class="no">Yes</td></tr>
+    <tr><td>Works in airplane mode</td><td class="yes">Yes</td><td>With offline files</td><td class="no">No</td></tr>
+    <tr><td>Account required</td><td class="yes">No</td><td>Google account</td><td>Usually no</td></tr>
+    <tr><td>Edits slides</td><td class="no">No</td><td class="yes">Yes</td><td class="no">No</td></tr>
+    <tr><td>Keeps a local copy</td><td class="yes">Yes</td><td>Optional</td><td class="no">No</td></tr>
+  </tbody>
+</table>
+</div>
+
+        <div class="cta-panel">
+          <div class="cta-copy">
+            <h2>Try DeckView on your next deck</h2>
+            <p>Free on Google Play for Android 7.0+. Open .pptx files offline, present in landscape, and zoom into any slide. No account required.</p>
+          </div>
+          <a class="btn btn-badge" target="_blank" rel="noopener noreferrer" href="https://play.google.com/store/apps/details?id=com.deckview.pptxviewer">
+            <img class="gplay-badge" src="/assets/google-play-badge.svg" alt="Get it on Google Play" width="180" height="52" />
+          </a>
+        </div>
+        <div class="related">
+          <h2>Related guides</h2>
+          <ul><li><a href="/deckview/open-pptx-on-android/">How to open a PPTX file on Android</a></li><li><a href="/deckview/view-powerpoint-without-office/">View PowerPoint without Microsoft Office</a></li><li><a href="/deckview/present-pptx-from-phone/">Present a PowerPoint from your Android phone</a></li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+<section class="section" id="faq"><div class="container"><div class="article"><h2>Frequently asked questions</h2><div class="faq-list"><div class="faq-item"><h3>Does DeckView work in airplane mode?</h3><p>Yes. After a deck is imported, opening, zooming, and presenting work with no connection. Ads and the consent message are the only online parts.</p></div><div class="faq-item"><h3>Does DeckView upload my PowerPoint files?</h3><p>No. Files are opened through Android&#x27;s Storage Access Framework, copied into private app storage, and rendered on the device. Nothing is sent to HighSpeedStudios or a third-party server.</p></div><div class="faq-item"><h3>Where does DeckView store presentations?</h3><p>In the app&#x27;s private storage on your phone, alongside cached thumbnails and the library database. Other apps cannot browse that folder, and uninstalling DeckView removes it.</p></div><div class="faq-item"><h3>Why does an offline viewer need internet at all?</h3><p>For advertising on the library screen and, where required, the Google consent message. Viewing and presenting do not depend on either.</p></div><div class="faq-item"><h3>How do I delete an imported deck?</h3><p>Remove it from the library; DeckView deletes its private copy but leaves your original file alone. Clearing app data or uninstalling removes all imported decks and thumbnails.</p></div></div></div></div></section>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="cols cols-4">
+        <div>
+          <img class="brand-logo" src="/assets/HighSpeedStudios_logo.svg" alt="HighSpeedStudios" />
+          <p style="margin-top:16px; max-width:360px;">Independent Android developer crafting focused, privacy-respecting apps for everyday tasks and secure connectivity.</p>
+        </div>
+        <div>
+          <h5>Apps</h5>
+          <a href="/custom-tunnel.html">Custom Tunnel</a>
+          <a href="/pdfiles-merger.html">PDFiles Merger</a>
+          <a href="/onething-quran.html">OneThing Quran</a>
+          <a href="/deckview/">DeckView</a>
+        </div>
+        <div>
+          <h5>DeckView guides</h5>
+          <a href="/deckview/open-pptx-on-android/">Open a PPTX on Android</a>
+          <a href="/deckview/pptx-wont-open-android/">Fix a PPTX that won't open</a>
+          <a href="/deckview/view-powerpoint-without-office/">View without Office</a>
+          <a href="/deckview/present-pptx-from-phone/">Present from your phone</a>
+          <a href="/deckview/offline-pptx-viewer/">Offline viewing</a>
+          <a href="/deckview/pptx-vs-ppt/">PPTX vs PPT</a>
+        </div>
+        <div>
+          <h5>Company</h5>
+          <a href="/privacy-policy.html">Privacy Policy</a>
+          <a href="/deckview/privacy-policy.html">DeckView privacy</a>
+          <a href="mailto:moodesigner.99@gmail.com">Contact</a>
+          <a target="_blank" rel="noopener noreferrer" href="https://play.google.com/store/apps/developer?id=HighSpeedStudios">Google Play</a>
+        </div>
+      </div>
+      <p class="copy">&copy; 2026 HighSpeedStudios. All rights reserved. &bull; <a href="/app-ads.txt">app-ads.txt</a> &bull; DeckView package: com.deckview.pptxviewer</p>
+    </div>
+  </footer>
+  <script>
+    (function(){var b=document.querySelector('.nav-dropdown-btn'),m=document.querySelector('.nav-dropdown-menu');if(!b||!m)return;b.addEventListener('click',function(e){e.stopPropagation();var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false');});document.addEventListener('click',function(){m.classList.remove('open');b.setAttribute('aria-expanded','false');});})();
+  </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "@id": "https://highspeedstudios.space/deckview/offline-pptx-viewer/#article",
+  "headline": "An offline PPTX viewer that never uploads your slides",
+  "description": "Open .pptx files with no internet. DeckView renders slides on your phone, keeps decks in private app storage, and never uploads them. How it works.",
+  "url": "https://highspeedstudios.space/deckview/offline-pptx-viewer/",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://highspeedstudios.space/deckview/offline-pptx-viewer/"
+  },
+  "datePublished": "2026-12-18",
+  "dateModified": "2026-12-18",
+  "inLanguage": "en",
+  "author": {
+    "@type": "Organization",
+    "@id": "https://highspeedstudios.space/#org",
+    "name": "HighSpeedStudios",
+    "url": "https://highspeedstudios.space/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://highspeedstudios.space/assets/HighSpeedStudios_logo.svg"
+    },
+    "email": "moodesigner.99@gmail.com",
+    "sameAs": [
+      "https://play.google.com/store/apps/developer?id=HighSpeedStudios"
+    ],
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "contactType": "customer support",
+      "email": "moodesigner.99@gmail.com"
+    }
+  },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://highspeedstudios.space/#org",
+    "name": "HighSpeedStudios",
+    "url": "https://highspeedstudios.space/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://highspeedstudios.space/assets/HighSpeedStudios_logo.svg"
+    },
+    "email": "moodesigner.99@gmail.com",
+    "sameAs": [
+      "https://play.google.com/store/apps/developer?id=HighSpeedStudios"
+    ],
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "contactType": "customer support",
+      "email": "moodesigner.99@gmail.com"
+    }
+  },
+  "about": {
+    "@id": "https://highspeedstudios.space/deckview/#app"
+  },
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "HighSpeedStudios",
+    "url": "https://highspeedstudios.space/"
+  },
+  "image": [
+    "https://highspeedstudios.space/assets/deckview/og.png"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "HighSpeedStudios",
+      "item": "https://highspeedstudios.space/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "DeckView",
+      "item": "https://highspeedstudios.space/deckview/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "An offline PPTX viewer that never uploads your slides"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does DeckView work in airplane mode?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. After a deck is imported, opening, zooming, and presenting work with no connection. Ads and the consent message are the only online parts."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does DeckView upload my PowerPoint files?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Files are opened through Android's Storage Access Framework, copied into private app storage, and rendered on the device. Nothing is sent to HighSpeedStudios or a third-party server."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where does DeckView store presentations?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In the app's private storage on your phone, alongside cached thumbnails and the library database. Other apps cannot browse that folder, and uninstalling DeckView removes it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does an offline viewer need internet at all?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For advertising on the library screen and, where required, the Google consent message. Viewing and presenting do not depend on either."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I delete an imported deck?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Remove it from the library; DeckView deletes its private copy but leaves your original file alone. Clearing app data or uninstalling removes all imported decks and thumbnails."
+      }
+    }
+  ]
+}
+</script>
+</body>
+</html>

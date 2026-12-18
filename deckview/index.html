@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DeckView: PPTX Viewer &amp; Slide Presenter for Android</title>
+  <meta name="description" content="Open and present PowerPoint .pptx files on Android with DeckView. Offline slide rendering, landscape presentation, slide rail, zoom, and no account or uploads." />
+  <link rel="canonical" href="https://highspeedstudios.space/deckview/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#080E1B" />
+  <meta name="msvalidate.01" content="4D90D495615C469F73E303C7FD6B0A62" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="HighSpeedStudios" />
+  <meta property="og:title" content="DeckView: PPTX Viewer &amp; Slide Presenter for Android" />
+  <meta property="og:description" content="Open and present PowerPoint .pptx files on Android with DeckView. Offline slide rendering, landscape presentation, slide rail, zoom, and no account or uploads." />
+  <meta property="og:url" content="https://highspeedstudios.space/deckview/" />
+  <meta property="og:image" content="https://highspeedstudios.space/assets/deckview/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="DeckView - PPTX viewer and presenter for Android" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="DeckView: PPTX Viewer &amp; Slide Presenter for Android" />
+  <meta name="twitter:description" content="Open and present PowerPoint .pptx files on Android with DeckView. Offline slide rendering, landscape presentation, slide rail, zoom, and no account or uploads." />
+  <meta name="twitter:image" content="https://highspeedstudios.space/assets/deckview/og.png" />
+  <link rel="icon" type="image/png" href="/assets/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <a href="/"><img class="brand-logo" src="/assets/HighSpeedStudios_logo.svg" alt="HighSpeedStudios" /></a>
+      <nav class="nav-links">
+        <div class="nav-dropdown">
+          <button class="nav-dropdown-btn" aria-haspopup="true" aria-expanded="false">Apps
+            <svg class="ico-dropdown" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="nav-dropdown-menu" role="menu">
+            <a href="/custom-tunnel.html" role="menuitem"><img src="/assets/custom_tunnel_icon.png" alt="" class="dd-icon" /> Custom Tunnel - AIO Tunnel VPN</a>
+            <a href="/pdfiles-merger.html" role="menuitem"><img src="/assets/pdfiles_merger.png" alt="" class="dd-icon" /> PDFiles Merger</a>
+            <a href="/onething-quran.html" role="menuitem"><img src="/assets/onething_quran.png" alt="" class="dd-icon" /> OneThing Quran</a>
+            <a href="/deckview/" role="menuitem" aria-current="page"><img src="/assets/deckview/icon-192.png" alt="" class="dd-icon" /> DeckView - PPTX Viewer</a>
+          </div>
+        </div>
+        <a href="/#about">About</a>
+        <a href="/privacy-policy.html">Privacy</a>
+        <a target="_blank" rel="noopener noreferrer" href="https://play.google.com/store/apps/developer?id=HighSpeedStudios">Google Play</a>
+      </nav>
+    </div>
+  </header>
+
+
+  <section class="dv-hero">
+    <div class="container dv-hero-grid">
+      <div>
+        <div class="dv-kicker"><img src="/assets/deckview/icon-192.png" alt="" width="34" height="34" /> HighSpeedStudios &middot; Free &middot; Android 7.0+</div>
+        <h1>Open and present PowerPoint files on Android</h1>
+        <p>DeckView opens .pptx decks in a clean landscape viewer, renders every slide on your phone, and lets you present without a laptop, an account, or an internet connection.</p>
+        <div class="cta-row">
+          <a class="btn btn-badge" target="_blank" rel="noopener noreferrer" href="https://play.google.com/store/apps/details?id=com.deckview.pptxviewer">
+            <img class="gplay-badge" src="/assets/google-play-badge.svg" alt="Get DeckView on Google Play" width="180" height="52" />
+          </a>
+          <a class="btn btn-light" href="#how-to-open">How to open a .pptx</a>
+        </div>
+        <p class="dv-hero-meta">Free with ads on the library screen only &middot; No account &middot; Package com.deckview.pptxviewer</p>
+      </div>
+      <div class="dv-hero-visual">
+        <img src="/assets/deckview/viewer-rail.webp" width="1200" height="540" alt="DeckView presentation mode showing a 14-slide sales proposal with the slide rail open" fetchpriority="high" decoding="async" />
+        <p class="dv-hero-caption">Presentation mode with the slide rail open</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2>What DeckView does</h2>
+      <p class="lead">One job, done properly: turn a .pptx file into slides you can read and present on the phone you already have.</p>
+      <div class="features-grid">
+        <div class="feature">
+          <h4>Real slide rendering</h4>
+          <p>Text, shapes, images, tables, charts, and theme colours are drawn natively on the device, not squeezed into a blurry preview image.</p>
+        </div>
+        <div class="feature">
+          <h4>Presentation mode</h4>
+          <p>Landscape layout with a collapsible slide rail, swipe navigation, previous and next controls, and jump-to-slide thumbnails.</p>
+        </div>
+        <div class="feature">
+          <h4>Zoom into detail</h4>
+          <p>Pinch to zoom and pan around dense charts or small print, then double-tap to return to fit-to-screen.</p>
+        </div>
+        <div class="feature">
+          <h4>Immersive fullscreen</h4>
+          <p>Hide the interface so the audience sees only the slide. Tap once to bring the controls back.</p>
+        </div>
+        <div class="feature">
+          <h4>Resume where you stopped</h4>
+          <p>Reopen a deck and DeckView returns to the last slide you were viewing, not the title slide.</p>
+        </div>
+        <div class="feature">
+          <h4>No account, no upload</h4>
+          <p>Import with Android's own file picker. Decks stay in private app storage and are never sent to a server.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <div class="dv-hero-grid" style="align-items:center;">
+        <div>
+          <h2>Built for the room, not the feed</h2>
+          <p class="lead">When someone is watching, the interface should get out of the way. DeckView switches to a landscape presentation view and gives you four controls: slide, jump, zoom, fullscreen.</p>
+          <ul>
+            <li><strong>Slide:</strong> swipe left or right, or use the previous and next buttons.</li>
+            <li><strong>Jump:</strong> open the slide rail and tap any thumbnail to go straight there.</li>
+            <li><strong>Zoom:</strong> pinch into a table or a chart; double-tap to fit the slide again.</li>
+            <li><strong>Fullscreen:</strong> hide the chrome and present the slide edge to edge.</li>
+          </ul>
+          <p>Everything works with the phone held in landscape, and the last slide is remembered when you come back.</p>
+        </div>
+        <div>
+          <img src="/assets/deckview/viewer-fullscreen.webp" width="1200" height="540" alt="A full-screen slide in DeckView with no interface visible" style="width:100%;height:auto;border-radius:12px;border:1px solid #E8E8EC;" loading="lazy" decoding="async" />
+          <p class="page-meta" style="text-align:right;">Fullscreen hides every control.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="dv-hero-grid" style="align-items:center;">
+        <div>
+          <img src="/assets/deckview/library.webp" width="540" height="1200" alt="DeckView library listing six presentations with covers, slide counts, and file sizes" style="width:100%;max-width:280px;height:auto;border-radius:14px;border:1px solid #E8E8EC;box-shadow:0 12px 40px rgba(0,0,0,0.08);" loading="lazy" decoding="async" />
+        </div>
+        <div>
+          <h2>A library that stays out of the way</h2>
+          <p>Imported decks appear as cards with their cover, slide count, and file size. Search by name, sort the list, and switch between grid and list views. Recently opened decks stay at the top so the deck you need is one tap away.</p>
+          <p>The library is also the only place DeckView shows an ad. Inside the viewer there are no banners, no interstitials, and no pop-ups over the slide.</p>
+          <p><a href="/deckview/offline-pptx-viewer/">How offline viewing and local storage work &rarr;</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="how-to-open">
+    <div class="container">
+      <h2>How to open a .pptx file on Android</h2>
+      <p class="lead">Four steps, about thirty seconds.</p>
+      <ol class="steps">
+        <li><span class="step-num">1</span><div><h4>Install DeckView</h4><p>Get it free from Google Play on Android 7.0 or newer.</p></div></li>
+        <li><span class="step-num">2</span><div><h4>Tap Import and pick the file</h4><p>Choose a .pptx from Downloads, Files, Google Drive, OneDrive, Dropbox, or any provider that appears in Android's file picker.</p></div></li>
+        <li><span class="step-num">3</span><div><h4>Open it from the library</h4><p>The deck is saved locally with its cover and slide count. Tap it to render the first slide.</p></div></li>
+        <li><span class="step-num">4</span><div><h4>Turn the phone and present</h4><p>Rotate to landscape, open the slide rail to jump, pinch to zoom, and go fullscreen when you are ready.</p></div></li>
+      </ol>
+      <p style="margin-top:24px;"><a href="/deckview/open-pptx-on-android/">See all three ways to open a .pptx on Android &rarr;</a></p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2>Who it is for</h2>
+      <p class="lead">Anyone who receives a deck and needs to read it on a phone.</p>
+      <div class="features-grid">
+        <div class="feature"><h4>Sales and client meetings</h4><p>Open the proposal a client just emailed, jump to pricing, and zoom into the numbers without opening a laptop.</p></div>
+        <div class="feature"><h4>Students</h4><p>Read lecture slides on the bus, search the library for the right week, and resume exactly where you stopped.</p></div>
+        <div class="feature"><h4>Teachers and trainers</h4><p>Carry a lesson deck in your pocket and present from a phone or tablet when the room's computer will not cooperate.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <h2>What DeckView does not do</h2>
+      <p class="lead">A viewer should be honest about its limits.</p>
+      <div class="article" style="max-width:900px;">
+        <ul>
+          <li><strong>It does not edit or create decks.</strong> DeckView is a viewer; use PowerPoint, Google Slides, or another editor to change a file.</li>
+          <li><strong>It does not convert files.</strong> It opens .pptx and does not export PDF, images, or .ppt.</li>
+          <li><strong>It does not replay animations or transitions.</strong> Each slide is shown in its final layout.</li>
+          <li><strong>It does not open legacy .ppt files.</strong> Save the file as .pptx first. <a href="/deckview/pptx-vs-ppt/">PPTX vs PPT explained &rarr;</a></li>
+          <li><strong>It does not remove passwords.</strong> Password-protected decks need an unprotected copy from the sender.</li>
+          <li><strong>It does not cast.</strong> There is no Chromecast or AirPlay button in this release.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+<section class="section" id="faq"><div class="container"><div class="article"><h2>Frequently asked questions</h2><div class="faq-list"><div class="faq-item"><h3>What is DeckView?</h3><p>DeckView is a free Android app that opens and presents Microsoft PowerPoint (.pptx) files. It renders slides locally and includes a landscape presentation mode, a slide rail, pinch-to-zoom, and a fullscreen view.</p></div><div class="faq-item"><h3>How do I open a PPTX file on Android?</h3><p>Install DeckView, tap Import, and pick the .pptx file with Android&#x27;s file picker. The deck is added to your library, where you can reopen it, resume the last slide, or present it in fullscreen.</p></div><div class="faq-item"><h3>Does DeckView work offline?</h3><p>Yes. Opening, rendering, and presenting a deck work without an internet connection. Internet access is only used for ads and the consent message.</p></div><div class="faq-item"><h3>Does DeckView upload my PowerPoint files?</h3><p>No. DeckView opens files through Android&#x27;s Storage Access Framework and renders them on the device. Slides are not uploaded to HighSpeedStudios or any third-party server.</p></div><div class="faq-item"><h3>Is DeckView free?</h3><p>Yes. DeckView is free and supported by ads that appear on the library screen only, never inside the presentation viewer.</p></div><div class="faq-item"><h3>Does DeckView support PowerPoint animations?</h3><p>No. DeckView shows each slide in its final layout; PowerPoint animations and transitions are not replayed.</p></div><div class="faq-item"><h3>Can DeckView edit or convert PPTX files?</h3><p>No. DeckView is a viewer. It does not create, edit, or convert presentations.</p></div><div class="faq-item"><h3>Does DeckView open .ppt files?</h3><p>No. DeckView opens .pptx files. Legacy .ppt files from PowerPoint 97-2003 must be saved as .pptx first.</p></div><div class="faq-item"><h3>What Android version does DeckView need?</h3><p>DeckView requires Android 7.0 (API 24) or newer.</p></div><div class="faq-item"><h3>Can I present to a TV or projector?</h3><p>DeckView does not include casting. If your phone supports wired video output, a USB-C to HDMI adapter mirrors the screen; otherwise present on the phone itself.</p></div></div></div></div></section>
+  <section class="section">
+    <div class="container">
+      <div class="cta-panel">
+        <div class="cta-copy">
+          <h2>Get DeckView on Google Play</h2>
+          <p>Free for Android 7.0 and newer. No account, no uploads, and no ads inside the viewer.</p>
+        </div>
+        <a class="btn btn-badge" target="_blank" rel="noopener noreferrer" href="https://play.google.com/store/apps/details?id=com.deckview.pptxviewer">
+          <img class="gplay-badge" src="/assets/google-play-badge.svg" alt="Get it on Google Play" width="180" height="52" />
+        </a>
+      </div>
+      <div class="related">
+        <h2>DeckView guides</h2>
+        <ul>
+          <li><a href="/deckview/open-pptx-on-android/">How to open a PPTX file on Android</a></li>
+          <li><a href="/deckview/pptx-wont-open-android/">PPTX won't open on Android? 9 fixes</a></li>
+          <li><a href="/deckview/view-powerpoint-without-office/">View PowerPoint without Microsoft Office</a></li>
+          <li><a href="/deckview/present-pptx-from-phone/">Present a PowerPoint from your Android phone</a></li>
+          <li><a href="/deckview/offline-pptx-viewer/">Offline PPTX viewing and privacy</a></li>
+          <li><a href="/deckview/pptx-vs-ppt/">PPTX vs PPT: what's the difference?</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="cols cols-4">
+        <div>
+          <img class="brand-logo" src="/assets/HighSpeedStudios_logo.svg" alt="HighSpeedStudios" />
+          <p style="margin-top:16px; max-width:360px;">Independent Android developer crafting focused, privacy-respecting apps for everyday tasks and secure connectivity.</p>
+        </div>
+        <div>
+          <h5>Apps</h5>
+          <a href="/custom-tunnel.html">Custom Tunnel</a>
+          <a href="/pdfiles-merger.html">PDFiles Merger</a>
+          <a href="/onething-quran.html">OneThing Quran</a>
+          <a href="/deckview/">DeckView</a>
+        </div>
+        <div>
+          <h5>DeckView guides</h5>
+          <a href="/deckview/open-pptx-on-android/">Open a PPTX on Android</a>
+          <a href="/deckview/pptx-wont-open-android/">Fix a PPTX that won't open</a>
+          <a href="/deckview/view-powerpoint-without-office/">View without Office</a>
+          <a href="/deckview/present-pptx-from-phone/">Present from your phone</a>
+          <a href="/deckview/offline-pptx-viewer/">Offline viewing</a>
+          <a href="/deckview/pptx-vs-ppt/">PPTX vs PPT</a>
+        </div>
+        <div>
+          <h5>Company</h5>
+          <a href="/privacy-policy.html">Privacy Policy</a>
+          <a href="/deckview/privacy-policy.html">DeckView privacy</a>
+          <a href="mailto:moodesigner.99@gmail.com">Contact</a>
+          <a target="_blank" rel="noopener noreferrer" href="https://play.google.com/store/apps/developer?id=HighSpeedStudios">Google Play</a>
+        </div>
+      </div>
+      <p class="copy">&copy; 2026 HighSpeedStudios. All rights reserved. &bull; <a href="/app-ads.txt">app-ads.txt</a> &bull; DeckView package: com.deckview.pptxviewer</p>
+    </div>
+  </footer>
+  <script>
+    (function(){var b=document.querySelector('.nav-dropdown-btn'),m=document.querySelector('.nav-dropdown-menu');if(!b||!m)return;b.addEventListener('click',function(e){e.stopPropagation();var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false');});document.addEventListener('click',function(){m.classList.remove('open');b.setAttribute('aria-expanded','false');});})();
+  </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MobileApplication",
+  "@id": "https://highspeedstudios.space/deckview/#app",
+  "name": "DeckView: PPTX Slide Viewer",
+  "alternateName": "DeckView",
+  "url": "https://highspeedstudios.space/deckview/",
+  "operatingSystem": "Android 7.0+",
+  "applicationCategory": "ProductivityApplication",
+  "applicationSubCategory": "Presentation viewer",
+  "softwareVersion": "1.0.0",
+  "isAccessibleForFree": true,
+  "inLanguage": "en",
+  "downloadUrl": "https://play.google.com/store/apps/details?id=com.deckview.pptxviewer",
+  "installUrl": "https://play.google.com/store/apps/details?id=com.deckview.pptxviewer",
+  "image": "https://highspeedstudios.space/assets/deckview/icon-512.png",
+  "screenshot": [
+    "https://highspeedstudios.space/assets/deckview/viewer-rail.webp",
+    "https://highspeedstudios.space/assets/deckview/viewer-fullscreen.webp",
+    "https://highspeedstudios.space/assets/deckview/viewer-zoom.webp",
+    "https://highspeedstudios.space/assets/deckview/library.webp"
+  ],
+  "description": "DeckView is a free Android viewer for PowerPoint .pptx files with landscape presentation mode, a slide rail, pinch-to-zoom, fullscreen, and offline rendering.",
+  "featureList": [
+    "Open PowerPoint .pptx files on Android",
+    "Landscape presentation mode with a collapsible slide rail",
+    "Swipe, previous/next, and jump-to-slide navigation",
+    "Pinch-to-zoom, pan, and double-tap reset",
+    "Immersive fullscreen",
+    "Resume the last viewed slide",
+    "Grid and list library with search and sorting",
+    "Offline viewing with no account and no uploads"
+  ],
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "author": {
+    "@type": "Organization",
+    "@id": "https://highspeedstudios.space/#org",
+    "name": "HighSpeedStudios",
+    "url": "https://highspeedstudios.space/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://highspeedstudios.space/assets/HighSpeedStudios_logo.svg"
+    },
+    "email": "moodesigner.99@gmail.com",
+    "sameAs": [
+      "https://play.google.com/store/apps/developer?id=HighSpeedStudios"
+    ],
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "contactType": "customer support",
+      "email": "moodesigner.99@gmail.com"
+    }
+  },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://highspeedstudios.space/#org",
+    "name": "HighSpeedStudios",
+    "url": "https://highspeedstudios.space/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://highspeedstudios.space/assets/HighSpeedStudios_logo.svg"
+    },
+    "email": "moodesigner.99@gmail.com",
+    "sameAs": [
+      "https://play.google.com/store/apps/developer?id=HighSpeedStudios"
+    ],
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "contactType": "customer support",
+      "email": "moodesigner.99@gmail.com"
+    }
+  },
+  "datePublished": "2026-12-18",
+  "dateModified": "2026-12-18"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@type": "Organization",
+  "@id": "https://highspeedstudios.space/#org",
+  "name": "HighSpeedStudios",
+  "url": "https://highspeedstudios.space/",
+  "logo": {
+    "@type": "ImageObject",
+    "url": "https://highspeedstudios.space/assets/HighSpeedStudios_logo.svg"
+  },
+  "email": "moodesigner.99@gmail.com",
+  "sameAs": [
+    "https://play.google.com/store/apps/developer?id=HighSpeedStudios"
+  ],
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "contactType": "customer support",
+    "email": "moodesigner.99@gmail.com"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "HighSpeedStudios",
+      "item": "https://highspeedstudios.space/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "DeckView"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is DeckView?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "DeckView is a free Android app that opens and presents Microsoft PowerPoint (.pptx) files. It renders slides locally and includes a landscape presentation mode, a slide rail, pinch-to-zoom, and a fullscreen view."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I open a PPTX file on Android?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Install DeckView, tap Import, and pick the .pptx file with Android's file picker. The deck is added to your library, where you can reopen it, resume the last slide, or present it in fullscreen."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does DeckView work offline?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Opening, rendering, and presenting a deck work without an internet connection. Internet access is only used for ads and the consent message."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does DeckView upload my PowerPoint files?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. DeckView opens files through Android's Storage Access Framework and renders them on the device. Slides are not uploaded to HighSpeedStudios or any third-party server."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is DeckView free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. DeckView is free and supported by ads that appear on the library screen only, never inside the presentation viewer."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does DeckView support PowerPoint animations?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. DeckView shows each slide in its final layout; PowerPoint animations and transitions are not replayed."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can DeckView edit or convert PPTX files?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. DeckView is a viewer. It does not create, edit, or convert presentations."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does DeckView open .ppt files?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. DeckView opens .pptx files. Legacy .ppt files from PowerPoint 97-2003 must be saved as .pptx first."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What Android version does DeckView need?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "DeckView requires Android 7.0 (API 24) or newer."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I present to a TV or projector?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "DeckView does not include casting. If your phone supports wired video output, a USB-C to HDMI adapter mirrors the screen; otherwise present on the phone itself."
+      }
+    }
+  ]
+}
+</script>
+</body>
+</html>

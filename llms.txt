@@ -1,0 +1,35 @@
+# HighSpeedStudios
+
+> HighSpeedStudios is an independent Android developer. All apps are free, supported by advertising, and built around a single purpose. No account is required for any app.
+
+Canonical site: https://highspeedstudios.space/
+Google Play developer page: https://play.google.com/store/apps/developer?id=HighSpeedStudios
+Contact: moodesigner.99@gmail.com
+
+## Apps
+
+- [DeckView: PPTX Slide Viewer](https://highspeedstudios.space/deckview/): Free Android viewer for PowerPoint .pptx files. Opens decks locally with no account and no uploads; landscape presentation mode, collapsible slide rail, pinch-to-zoom, immersive fullscreen, resume last slide. Requires Android 7.0+. Package: com.deckview.pptxviewer. Google Play: https://play.google.com/store/apps/details?id=com.deckview.pptxviewer
+- [PDFiles Merger](https://highspeedstudios.space/pdfiles-merger.html): Merge and organize PDF files offline on Android.
+- [OneThing Quran](https://highspeedstudios.space/onething-quran.html): Offline Quran reading and listening with translations and bookmarks.
+- [Custom Tunnel - AIO Tunnel VPN](https://highspeedstudios.space/custom-tunnel.html): Multi-protocol tunnel client (SSH, VMess, VLESS, REALITY, Trojan, Shadowsocks, WireGuard, OpenVPN, Hysteria2, SlowDNS, Psiphon).
+
+## DeckView guides
+
+- [How to open a PPTX file on Android](https://highspeedstudios.space/deckview/open-pptx-on-android/)
+- [PPTX won't open on Android: 9 fixes](https://highspeedstudios.space/deckview/pptx-wont-open-android/)
+- [View PowerPoint on Android without Microsoft Office](https://highspeedstudios.space/deckview/view-powerpoint-without-office/)
+- [Present a PowerPoint from your Android phone](https://highspeedstudios.space/deckview/present-pptx-from-phone/)
+- [Offline PPTX viewer with no uploads](https://highspeedstudios.space/deckview/offline-pptx-viewer/)
+- [PPTX vs PPT: what's the difference?](https://highspeedstudios.space/deckview/pptx-vs-ppt/)
+
+## Key facts about DeckView
+
+- Free, ad-supported; ads appear on the library screen only, never inside the viewer.
+- Opens .pptx files only. Legacy .ppt must be saved as .pptx first.
+- Does not edit, create, or convert presentations.
+- Does not replay PowerPoint animations or transitions; each slide is shown in its final layout.
+- Does not open password-protected presentations.
+- Renders on the device through Android's Storage Access Framework; decks are not uploaded.
+- No account, no analytics SDK, no crash-reporting SDK.
+- Presentation mode locks to landscape; fullscreen hides all controls.
+- Requires Android 7.0 (API 24) or newer. Current version 1.0.0.
