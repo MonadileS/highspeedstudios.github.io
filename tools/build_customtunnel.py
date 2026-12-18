@@ -180,7 +180,7 @@ FOOTER = """  <footer class="site-footer">
           <a target="_blank" rel="noopener noreferrer" href="{dev_page}">Google Play</a>
         </div>
       </div>
-      <p class="copy">&copy; 2026 HighSpeedStudios. All rights reserved. &bull; <a href="/app-ads.txt">app-ads.txt</a> &bull; CustomTunnel VPN package: com.customtunnel.aiotunnelvpn</p>
+      <p class="copy">&copy; 2026 HighSpeedStudios. All rights reserved.</p>
     </div>
   </footer>
   <script>
@@ -251,7 +251,7 @@ HUB_BODY = """
           </a>
           <a class="btn btn-light" href="#protocols">See all 9 protocols</a>
         </div>
-        <p class="ct-hero-meta">No account &middot; No browsing history &middot; Package com.customtunnel.aiotunnelvpn</p>
+        <p class="ct-hero-meta">No account &middot; No browsing history</p>
       </div>
       <div class="ct-hero-visual">
         <img src="/assets/customtunnel/home.webp" width="540" height="1200" alt="CustomTunnel VPN Home screen with a redesigned black and mint interface, status diamond, live upload and download statistics, and Connect button" fetchpriority="high" decoding="async" />
