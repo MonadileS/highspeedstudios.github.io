@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>V2Ray and Xray Client for Android: Full Setup Guide</title>
+  <meta name="description" content="Use a V2Ray or Xray client on Android to connect vless://, vmess://, trojan://, and ss:// nodes. Import by link, QR, or subscription and route via VpnService." />
+  <link rel="canonical" href="https://highspeedstudios.space/customtunnel/v2ray-client-android/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#111111" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="HighSpeedStudios" />
+  <meta property="og:title" content="V2Ray and Xray Client for Android: Full Setup Guide" />
+  <meta property="og:description" content="Use a V2Ray or Xray client on Android to connect vless://, vmess://, trojan://, and ss:// nodes. Import by link, QR, or subscription and route via VpnService." />
+  <meta property="og:url" content="https://highspeedstudios.space/customtunnel/v2ray-client-android/" />
+  <meta property="og:image" content="https://highspeedstudios.space/assets/customtunnel/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="CustomTunnel VPN - 9-protocol VPN client for Android" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="V2Ray and Xray Client for Android: Full Setup Guide" />
+  <meta name="twitter:description" content="Use a V2Ray or Xray client on Android to connect vless://, vmess://, trojan://, and ss:// nodes. Import by link, QR, or subscription and route via VpnService." />
+  <meta name="twitter:image" content="https://highspeedstudios.space/assets/customtunnel/og.png" />
+  <link rel="icon" type="image/png" href="/assets/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <a href="/"><img class="brand-logo" src="/assets/HighSpeedStudios_logo.svg" alt="HighSpeedStudios" /></a>
+      <nav class="nav-links">
+        <div class="nav-dropdown">
+          <button class="nav-dropdown-btn" aria-haspopup="true" aria-expanded="false">Apps
+            <svg class="ico-dropdown" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="nav-dropdown-menu" role="menu">
+            <a href="/customtunnel/" role="menuitem"><img src="/assets/customtunnel/icon-192.png" alt="" class="dd-icon" /> CustomTunnel VPN</a>
+            <a href="/pdfiles-merger.html" role="menuitem"><img src="/assets/pdfiles_merger.png" alt="" class="dd-icon" /> PDFiles Merger</a>
+            <a href="/onething-quran.html" role="menuitem"><img src="/assets/onething_quran.png" alt="" class="dd-icon" /> OneThing Quran</a>
+            <a href="/deckview/" role="menuitem"><img src="/assets/deckview/icon-192.png" alt="" class="dd-icon" /> DeckView - PPTX Viewer</a>
+          </div>
+        </div>
+        <a href="/#about">About</a>
+        <a href="/privacy-policy.html">Privacy</a>
+        <a target="_blank" rel="noopener noreferrer" href="https://play.google.com/store/apps/developer?id=HighSpeedStudios">Google Play</a>
+      </nav>
+    </div>
+  </header>
+
+<nav class="breadcrumbs" aria-label="Breadcrumb"><div class="container"><a href="/">HighSpeedStudios</a><span aria-hidden="true"> / </span><a href="/customtunnel/">CustomTunnel VPN</a><span aria-hidden="true"> / </span><span aria-current="page">How to use a V2Ray or Xray client on Android</span></div></nav>
+  <section class="page-head">
+    <div class="container">
+      <h1>How to use a V2Ray or Xray client on Android</h1>
+      <p class="standfirst">V2Ray is the ecosystem; Xray is the maintained core that most servers and apps ship today. A client turns a share link or subscription into a working Android VPN connection.</p>
+      <p class="page-meta">By the HighSpeedStudios team, the developers of CustomTunnel VPN &middot; Updated <time datetime="2026-12-18">18 December 2026</time> &middot; <a href="/customtunnel/">About CustomTunnel VPN</a></p>
+      <div class="article">
+        <div class="answer"><p>Install an Xray-compatible client such as CustomTunnel VPN, import a vless://, vmess://, trojan://, or ss:// link (or a QR code or subscription URL), select the node, and tap Connect. Approve Android's VPN prompt once.</p></div>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <div class="article">
+        <div class="toc"><p>On this page</p><ol><li><a href="#what-is">What V2Ray and Xray are</a></li><li><a href="#client-server">Client and server</a></li><li><a href="#what-to-look-for">What a good Android client needs</a></li><li><a href="#steps">Step-by-step setup</a></li><li><a href="#import">Ways to import nodes</a></li><li><a href="#subscription">Updating subscriptions</a></li><li><a href="#problems">Common problems</a></li><li><a href="#faq">Frequently asked questions</a></li></ol></div>
+        
+<h2 id="what-is">What V2Ray and Xray are</h2>
+<p>V2Ray is an open-source proxy platform with its own routing engine and protocols such as VMess and VLESS. Xray is a fork of V2Ray that is now the more actively developed core; it added VLESS and REALITY and is what most panels and Android clients bundle.</p>
+<p>When people say "V2Ray client" on Android, they usually mean an app that speaks these protocols and exposes a system VPN interface so ordinary apps can use the connection without proxy settings.</p>
+
+<h2 id="client-server">Client and server</h2>
+<p>A V2Ray/Xray client is not a VPN service. It is the app on your phone that connects to a server you already have: a VPS running Xray, a provider's node, or a subscription. You need both sides:</p>
+<ul>
+  <li><strong>Server:</strong> an Xray/V2Ray endpoint with a protocol (VLESS, VMess, Trojan, Shadowsocks), a transport, and credentials.</li>
+  <li><strong>Client:</strong> the Android app that imports those details, opens a VPN interface, and forwards traffic. CustomTunnel VPN is one such client.</li>
+</ul>
+
+<h2 id="what-to-look-for">What a good Android client needs</h2>
+<div class="features-grid">
+  <div class="feature"><h4>Modern core</h4><p>A bundled Xray core with VLESS, REALITY, Trojan, Shadowsocks, and common transports so new server configs work.</p></div>
+  <div class="feature"><h4>Real VPN routing</h4><p>Android VpnService with full-device TUN routing, not just a local SOCKS proxy that only some apps can use.</p></div>
+  <div class="feature"><h4>Import that fits</h4><p>Paste share links, scan QR codes, load a subscription URL, or import a backup file.</p></div>
+  <div class="feature"><h4>Routing controls</h4><p>Split tunneling for selected apps, kill switch, DNS options, IPv6 leak blocking, and LAN bypass.</p></div>
+  <div class="feature"><h4>Privacy by design</h4><p>No account, encrypted local storage, and no browsing history collected by the app.</p></div>
+  <div class="feature"><h4>Honest limits</h4><p>Clear errors when a field is wrong, and no fake "connected" state before traffic actually passes.</p></div>
+</div>
+
+<h2 id="steps">Step-by-step setup</h2>
+<ol>
+  <li><strong>Install CustomTunnel VPN</strong> from Google Play (Android 7.0 or newer).</li>
+  <li><strong>Open Nodes</strong> and tap <strong>Import from URI</strong>, <strong>Scan QR code</strong>, or <strong>Add node</strong>.</li>
+  <li><strong>Paste your link or scan the code.</strong> Supported share links include <code>vless://</code>, <code>vmess://</code>, <code>trojan://</code>, <code>ss://</code>, <code>hysteria2://</code>, and <code>wg://</code>.</li>
+  <li><strong>Review the parsed fields.</strong> Check host, port, UUID or password, TLS/SNI, and transport settings.</li>
+  <li><strong>Save the profile</strong> and select it on Home.</li>
+  <li><strong>Tap Connect</strong> and allow the Android VPN prompt.</li>
+</ol>
+<figure class="fig">
+  <img src="/assets/customtunnel/onboarding-import.webp" width="540" height="1200" alt="CustomTunnel VPN onboarding screen explaining import from vless, vmess, trojan, ss, hysteria2 and wg links, QR scanner, and subscriptions" loading="lazy" decoding="async" />
+  <figcaption>Share links, full WireGuard configs, QR scanning, and base64 subscription lists are all supported.</figcaption>
+</figure>
+
+<h2 id="import">Ways to import nodes</h2>
+<div class="table-wrap">
+<table class="cmp">
+  <thead><tr><th>Method</th><th>Best for</th><th>How it works</th></tr></thead>
+  <tbody>
+    <tr><td>Share link</td><td>One node</td><td>Paste a single URI; the protocol, host, port, and credentials are parsed.</td></tr>
+    <tr><td>Multiple links</td><td>A short list</td><td>Paste several links on separate lines; each becomes a node.</td></tr>
+    <tr><td>QR code</td><td>Nodes on another screen</td><td>Use the built-in scanner to read a QR from a panel or another device.</td></tr>
+    <tr><td>Subscription URL</td><td>Providers with many nodes</td><td>Paste an http(s) URL that returns a base64 list of share links.</td></tr>
+    <tr><td>WireGuard config</td><td>Standard .conf files</td><td>Paste a full WireGuard configuration block; it is converted to a node.</td></tr>
+    <tr><td>Backup file</td><td>Moving phones</td><td>Import a CustomTunnel v2 export; profiles are added, nothing is overwritten.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2 id="subscription">Updating subscriptions</h2>
+<p>Subscription links change as a provider rotates servers. Paste the subscription URL again to add any new nodes; existing profiles are not overwritten. If a provider returns a format that is not a share-link list, the import reports an error instead of guessing.</p>
+<p>Every node stores its own settings, including DNS, split-tunnel list, transport, and notes, so you can keep separate configurations for work, travel, and home.</p>
+
+<h2 id="problems">Common problems</h2>
+<ul>
+  <li><strong>Link not recognized</strong> — make sure you copied the entire URI and that the scheme is one of the supported ones.</li>
+  <li><strong>Node connects then drops</strong> — check the server load and try another port or transport; on restrictive networks, TCP/TLS or REALITY often works when direct UDP does not.</li>
+  <li><strong>Connected but apps cannot browse</strong> — check DNS and MTU. <a href="/customtunnel/vpn-not-connecting-android/">Work through the 10 fixes &rarr;</a></li>
+  <li><strong>REALITY node fails</strong> — re-check the public key, short ID, and SNI exactly as issued by the server.</li>
+  <li><strong>Subscription expired</strong> — renew it with the provider and import the link again.</li>
+</ul>
+<div class="callout">
+  <p><strong>Use only servers you are authorized to use.</strong> A V2Ray/Xray client is a tool; your provider's terms and local law still apply.</p>
+</div>
+
+        <div class="cta-panel">
+          <div class="cta-copy">
+            <h2>Try CustomTunnel VPN on Android</h2>
+            <p>Free on Google Play for Android 7.0+. Bring your own server or subscription, import a node, and connect. No account required.</p>
+          </div>
+          <a class="btn btn-badge" target="_blank" rel="noopener noreferrer" href="https://play.google.com/store/apps/details?id=com.customtunnel.aiotunnelvpn">
+            <img class="gplay-badge" src="/assets/google-play-badge.svg" alt="Get it on Google Play" width="180" height="52" />
+          </a>
+        </div>
+        <div class="related">
+          <h2>Related guides</h2>
+          <ul><li><a href="/customtunnel/vless-vs-vmess/">VLESS vs VMess: which should you use?</a></li><li><a href="/customtunnel/split-tunneling-android/">Split tunneling on Android: per-app VPN</a></li><li><a href="/customtunnel/vpn-not-connecting-android/">VPN not connecting on Android? 10 fixes</a></li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+<section class="section" id="faq"><div class="container"><div class="article"><h2>Frequently asked questions</h2><div class="faq-list"><div class="faq-item"><h3>Do I need my own V2Ray or Xray server?</h3><p>Yes, or a server from a provider. CustomTunnel VPN is a client and does not include or operate VPN servers.</p></div><div class="faq-item"><h3>Is V2Ray and Xray the same thing?</h3><p>Xray is a fork of V2Ray and the core most actively maintained today. It supports the same VMess protocol and adds VLESS and REALITY. Clients that bundle Xray can use both.</p></div><div class="faq-item"><h3>Can I import multiple nodes at once?</h3><p>Yes. Paste several share links on separate lines, or use a subscription URL that returns a base64 list of links.</p></div><div class="faq-item"><h3>Does CustomTunnel VPN need root?</h3><p>No. It uses Android&#x27;s VpnService, so it works on stock, unrooted Android 7.0 and newer.</p></div><div class="faq-item"><h3>What is the difference between a proxy and a VPN?</h3><p>A proxy usually applies only to apps configured to use it. CustomTunnel VPN creates a system VPN interface so ordinary apps route through the tunnel without per-app proxy settings.</p></div></div></div></div></section>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="cols cols-5">
+        <div>
+          <img class="brand-logo" src="/assets/HighSpeedStudios_logo.svg" alt="HighSpeedStudios" />
+          <p style="margin-top:16px; max-width:360px;">Independent Android developer crafting focused, privacy-respecting apps for everyday tasks and secure connectivity.</p>
+        </div>
+        <div>
+          <h5>Apps</h5>
+          <a href="/customtunnel/">CustomTunnel VPN</a>
+          <a href="/pdfiles-merger.html">PDFiles Merger</a>
+          <a href="/onething-quran.html">OneThing Quran</a>
+          <a href="/deckview/">DeckView</a>
+        </div>
+        <div>
+          <h5>CustomTunnel guides</h5>
+          <a href="/customtunnel/ssh-tunnel-android/">SSH tunnel on Android</a>
+          <a href="/customtunnel/vless-vs-vmess/">VLESS vs VMess</a>
+          <a href="/customtunnel/v2ray-client-android/">V2Ray/Xray client</a>
+          <a href="/customtunnel/wireguard-vs-openvpn-android/">WireGuard vs OpenVPN</a>
+          <a href="/customtunnel/split-tunneling-android/">Split tunneling</a>
+          <a href="/customtunnel/vpn-not-connecting-android/">VPN won't connect</a>
+          <a href="/customtunnel/slowdns-dnstt-android/">SlowDNS and dnstt</a>
+        </div>
+        <div>
+          <h5>DeckView guides</h5>
+          <a href="/deckview/open-pptx-on-android/">Open a PPTX on Android</a>
+          <a href="/deckview/pptx-wont-open-android/">Fix a PPTX that won't open</a>
+          <a href="/deckview/view-powerpoint-without-office/">View without Office</a>
+          <a href="/deckview/present-pptx-from-phone/">Present from your phone</a>
+          <a href="/deckview/offline-pptx-viewer/">Offline viewing</a>
+          <a href="/deckview/pptx-vs-ppt/">PPTX vs PPT</a>
+        </div>
+        <div>
+          <h5>Company</h5>
+          <a href="/privacy-policy.html">Privacy Policy</a>
+          <a href="mailto:moodesigner.99@gmail.com">Contact</a>
+          <a target="_blank" rel="noopener noreferrer" href="https://play.google.com/store/apps/developer?id=HighSpeedStudios">Google Play</a>
+        </div>
+      </div>
+      <p class="copy">&copy; 2026 HighSpeedStudios. All rights reserved. &bull; <a href="/app-ads.txt">app-ads.txt</a> &bull; CustomTunnel VPN package: com.customtunnel.aiotunnelvpn</p>
+    </div>
+  </footer>
+  <script>
+    (function(){var b=document.querySelector('.nav-dropdown-btn'),m=document.querySelector('.nav-dropdown-menu');if(!b||!m)return;b.addEventListener('click',function(e){e.stopPropagation();var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false');});document.addEventListener('click',function(){m.classList.remove('open');b.setAttribute('aria-expanded','false');});})();
+  </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "@id": "https://highspeedstudios.space/customtunnel/v2ray-client-android/#article",
+  "headline": "How to use a V2Ray or Xray client on Android",
+  "description": "Use a V2Ray or Xray client on Android to connect vless://, vmess://, trojan://, and ss:// nodes. Import by link, QR, or subscription and route via VpnService.",
+  "url": "https://highspeedstudios.space/customtunnel/v2ray-client-android/",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://highspeedstudios.space/customtunnel/v2ray-client-android/"
+  },
+  "datePublished": "2026-12-18",
+  "dateModified": "2026-12-18",
+  "inLanguage": "en",
+  "author": {
+    "@type": "Organization",
+    "@id": "https://highspeedstudios.space/#org",
+    "name": "HighSpeedStudios",
+    "url": "https://highspeedstudios.space/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://highspeedstudios.space/assets/HighSpeedStudios_logo.svg"
+    },
+    "email": "moodesigner.99@gmail.com",
+    "sameAs": [
+      "https://play.google.com/store/apps/developer?id=HighSpeedStudios"
+    ],
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "contactType": "customer support",
+      "email": "moodesigner.99@gmail.com"
+    }
+  },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://highspeedstudios.space/#org",
+    "name": "HighSpeedStudios",
+    "url": "https://highspeedstudios.space/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://highspeedstudios.space/assets/HighSpeedStudios_logo.svg"
+    },
+    "email": "moodesigner.99@gmail.com",
+    "sameAs": [
+      "https://play.google.com/store/apps/developer?id=HighSpeedStudios"
+    ],
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "contactType": "customer support",
+      "email": "moodesigner.99@gmail.com"
+    }
+  },
+  "about": {
+    "@id": "https://highspeedstudios.space/customtunnel/#app"
+  },
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "HighSpeedStudios",
+    "url": "https://highspeedstudios.space/"
+  },
+  "image": [
+    "https://highspeedstudios.space/assets/customtunnel/og.png"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "HighSpeedStudios",
+      "item": "https://highspeedstudios.space/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "CustomTunnel VPN",
+      "item": "https://highspeedstudios.space/customtunnel/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "How to use a V2Ray or Xray client on Android"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Do I need my own V2Ray or Xray server?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, or a server from a provider. CustomTunnel VPN is a client and does not include or operate VPN servers."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is V2Ray and Xray the same thing?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Xray is a fork of V2Ray and the core most actively maintained today. It supports the same VMess protocol and adds VLESS and REALITY. Clients that bundle Xray can use both."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I import multiple nodes at once?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Paste several share links on separate lines, or use a subscription URL that returns a base64 list of links."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does CustomTunnel VPN need root?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. It uses Android's VpnService, so it works on stock, unrooted Android 7.0 and newer."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between a proxy and a VPN?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A proxy usually applies only to apps configured to use it. CustomTunnel VPN creates a system VPN interface so ordinary apps route through the tunnel without per-app proxy settings."
+      }
+    }
+  ]
+}
+</script>
+</body>
+</html>

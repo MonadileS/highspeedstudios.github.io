@@ -8,10 +8,33 @@ Contact: moodesigner.99@gmail.com
 
 ## Apps
 
+- [CustomTunnel VPN](https://highspeedstudios.space/customtunnel/): Free Android VPN and tunnel client for your own server, provider node, or subscription. Supports 9 protocols: SSH, VMess, VLESS, VLESS + REALITY, Trojan, Shadowsocks, WireGuard, Hysteria 2, and SlowDNS. Real Android VpnService with full-device TUN routing, share-link/QR/subscription import, kill switch, DNS over HTTPS, app lock, and Quick Settings tile. New Kotlin 2.0 redesign of the former Custom HTTP app. Requires Android 7.0+. Package: com.customtunnel.aiotunnelvpn. Google Play: https://play.google.com/store/apps/details?id=com.customtunnel.aiotunnelvpn
 - [DeckView: PPTX Slide Viewer](https://highspeedstudios.space/deckview/): Free Android viewer for PowerPoint .pptx files. Opens decks locally with no account and no uploads; landscape presentation mode, collapsible slide rail, pinch-to-zoom, immersive fullscreen, resume last slide. Requires Android 7.0+. Package: com.deckview.pptxviewer. Google Play: https://play.google.com/store/apps/details?id=com.deckview.pptxviewer
 - [PDFiles Merger](https://highspeedstudios.space/pdfiles-merger.html): Merge and organize PDF files offline on Android.
 - [OneThing Quran](https://highspeedstudios.space/onething-quran.html): Offline Quran reading and listening with translations and bookmarks.
-- [Custom Tunnel - AIO Tunnel VPN](https://highspeedstudios.space/custom-tunnel.html): Multi-protocol tunnel client (SSH, VMess, VLESS, REALITY, Trojan, Shadowsocks, WireGuard, OpenVPN, Hysteria2, SlowDNS, Psiphon).
+
+## CustomTunnel VPN guides
+
+- [How to create an SSH tunnel on Android without root](https://highspeedstudios.space/customtunnel/ssh-tunnel-android/)
+- [VLESS vs VMess: which Xray protocol should you use?](https://highspeedstudios.space/customtunnel/vless-vs-vmess/)
+- [V2Ray and Xray client for Android: full setup guide](https://highspeedstudios.space/customtunnel/v2ray-client-android/)
+- [WireGuard vs OpenVPN on Android: which one is faster?](https://highspeedstudios.space/customtunnel/wireguard-vs-openvpn-android/)
+- [How split tunneling works on Android VPN (no root)](https://highspeedstudios.space/customtunnel/split-tunneling-android/)
+- [VPN not connecting on Android? 10 proven fixes to try](https://highspeedstudios.space/customtunnel/vpn-not-connecting-android/)
+- [How to use SlowDNS on Android: dnstt DNS tunneling](https://highspeedstudios.space/customtunnel/slowdns-dnstt-android/)
+
+## Key facts about CustomTunnel VPN
+
+- Free, ad-supported (Google AdMob). Basic tunneling is free; there is no subscription or paid tier.
+- Supports exactly 9 protocols: SSH, VMess, VLESS, VLESS + REALITY, Trojan, Shadowsocks, WireGuard, Hysteria 2, and SlowDNS. Does not support OpenVPN or Psiphon.
+- Bring-your-own-server client: it does not provide or operate VPN servers. You add your own server, provider node, or subscription.
+- Optional 6-hour Pro Pass unlocked by watching a rewarded video adds per-app split tunneling (include or exclude apps), Gaming Mode (UDP gateway for SSH/SlowDNS plus wake lock), Ping all nodes, and password-encrypted export. It stacks and survives reboot, and it does not remove ads.
+- Ads never appear before connecting, never block or delay Disconnect, and never appear in Logs or Config. Placements: App Open, native cards (Home below upload/download stats and Nodes after index 2 and every 6th node), banner, and post-connect / post-disconnect interstitials.
+- No account, no root, no browsing history. Saved configurations are encrypted on the device. Optional PIN app lock with optional biometrics; PINs stored as salted PBKDF2.
+- Imports: vless://, vmess://, trojan://, ss://, hysteria2://, wg://, wireguard:// links, QR codes, base64 subscription URLs, full WireGuard .conf files, and v2 backup files. Profiles from the older Flutter "Custom HTTP" app migrate automatically.
+- No home-screen widget, no scheduled connections, no auto-connect on boot, and no per-app usage statistics. Android does not allow a VPN to start in the background without opening the app; there is an option to connect when opened on Wi-Fi and a Quick Settings tile.
+- DNS over TLS is not used by the bundled Xray core; use plain DNS or DNS over HTTPS. The saved DoT value is preserved but unused.
+- Requires Android 7.0 (API 24) or newer. Current version 2.0.0.
 
 ## DeckView guides
 

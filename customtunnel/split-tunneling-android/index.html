@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>How Split Tunneling Works on Android VPN (No Root)</title>
+  <meta name="description" content="Split tunneling on Android lets some apps use the VPN while others go direct. Learn how per-app routing works, when to use it, and how to set it up without root." />
+  <link rel="canonical" href="https://highspeedstudios.space/customtunnel/split-tunneling-android/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#111111" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="HighSpeedStudios" />
+  <meta property="og:title" content="How Split Tunneling Works on Android VPN (No Root)" />
+  <meta property="og:description" content="Split tunneling on Android lets some apps use the VPN while others go direct. Learn how per-app routing works, when to use it, and how to set it up without root." />
+  <meta property="og:url" content="https://highspeedstudios.space/customtunnel/split-tunneling-android/" />
+  <meta property="og:image" content="https://highspeedstudios.space/assets/customtunnel/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="CustomTunnel VPN - 9-protocol VPN client for Android" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="How Split Tunneling Works on Android VPN (No Root)" />
+  <meta name="twitter:description" content="Split tunneling on Android lets some apps use the VPN while others go direct. Learn how per-app routing works, when to use it, and how to set it up without root." />
+  <meta name="twitter:image" content="https://highspeedstudios.space/assets/customtunnel/og.png" />
+  <link rel="icon" type="image/png" href="/assets/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <a href="/"><img class="brand-logo" src="/assets/HighSpeedStudios_logo.svg" alt="HighSpeedStudios" /></a>
+      <nav class="nav-links">
+        <div class="nav-dropdown">
+          <button class="nav-dropdown-btn" aria-haspopup="true" aria-expanded="false">Apps
+            <svg class="ico-dropdown" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="nav-dropdown-menu" role="menu">
+            <a href="/customtunnel/" role="menuitem"><img src="/assets/customtunnel/icon-192.png" alt="" class="dd-icon" /> CustomTunnel VPN</a>
+            <a href="/pdfiles-merger.html" role="menuitem"><img src="/assets/pdfiles_merger.png" alt="" class="dd-icon" /> PDFiles Merger</a>
+            <a href="/onething-quran.html" role="menuitem"><img src="/assets/onething_quran.png" alt="" class="dd-icon" /> OneThing Quran</a>
+            <a href="/deckview/" role="menuitem"><img src="/assets/deckview/icon-192.png" alt="" class="dd-icon" /> DeckView - PPTX Viewer</a>
+          </div>
+        </div>
+        <a href="/#about">About</a>
+        <a href="/privacy-policy.html">Privacy</a>
+        <a target="_blank" rel="noopener noreferrer" href="https://play.google.com/store/apps/developer?id=HighSpeedStudios">Google Play</a>
+      </nav>
+    </div>
+  </header>
+
+<nav class="breadcrumbs" aria-label="Breadcrumb"><div class="container"><a href="/">HighSpeedStudios</a><span aria-hidden="true"> / </span><a href="/customtunnel/">CustomTunnel VPN</a><span aria-hidden="true"> / </span><span aria-current="page">Split tunneling on Android: route only the apps you choose</span></div></nav>
+  <section class="page-head">
+    <div class="container">
+      <h1>Split tunneling on Android: route only the apps you choose</h1>
+      <p class="standfirst">A full-device VPN sends everything through the tunnel. Split tunneling changes that rule for individual apps, so only the traffic you care about is routed.</p>
+      <p class="page-meta">By the HighSpeedStudios team, the developers of CustomTunnel VPN &middot; Updated <time datetime="2026-12-18">18 December 2026</time> &middot; <a href="/customtunnel/">About CustomTunnel VPN</a></p>
+      <div class="article">
+        <div class="answer"><p>Split tunneling is a VPN routing mode where selected apps use the tunnel and everything else connects directly (or the reverse). On Android it is handled inside the VPN app through VpnService, so it does not need root. In CustomTunnel VPN it is available with the 6-hour Pro Pass.</p></div>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <div class="article">
+        <div class="toc"><p>On this page</p><ol><li><a href="#what">What split tunneling is</a></li><li><a href="#include-exclude">Include vs exclude</a></li><li><a href="#why">When it helps</a></li><li><a href="#setup">Set it up in CustomTunnel VPN</a></li><li><a href="#caveats">Privacy and security caveats</a></li><li><a href="#troubleshoot">Troubleshooting</a></li><li><a href="#faq">Frequently asked questions</a></li></ol></div>
+        
+<h2 id="what">What split tunneling is</h2>
+<p>Android's VPN service can route the whole device through one tunnel. Split tunneling adds a filter: the VPN app tells Android which installed packages should use the VPN interface and which should keep using the normal connection.</p>
+<p>The filtering happens on the phone, not on the server. It does not need root, a custom ROM, or a firewall app.</p>
+
+<h2 id="include-exclude">Include vs exclude</h2>
+<div class="table-wrap">
+<table class="cmp">
+  <thead><tr><th>&nbsp;</th><th>Only selected apps</th><th>All except selected apps</th></tr></thead>
+  <tbody>
+    <tr><td>Also called</td><td>Include mode / allow list</td><td>Exclude mode / block list</td></tr>
+    <tr><td>Apps in the list</td><td class="yes">Use the VPN</td><td class="no">Bypass the VPN</td></tr>
+    <tr><td>Other apps</td><td>Go direct</td><td class="yes">Use the VPN</td></tr>
+    <tr><td>Typical use</td><td>A browser or a work app only</td><td>Keep banking, casting, or local apps off the tunnel</td></tr>
+  </tbody>
+</table>
+</div>
+<p>In CustomTunnel VPN the node editor offers both modes. You pick the mode and tick the apps; each node keeps its own list, so a work node and a travel node can route differently.</p>
+
+<h2 id="why">When it helps</h2>
+<ul>
+  <li><strong>Banking and authentication apps</strong> that dislike unusual network routes.</li>
+  <li><strong>Streaming and local media</strong> that should use your normal connection.</li>
+  <li><strong>Smart home and printer apps</strong> that need to reach devices on your LAN.</li>
+  <li><strong>Testing a new server</strong> with one browser before routing the whole phone.</li>
+  <li><strong>Battery and speed</strong> when only a couple of apps need the tunnel.</li>
+</ul>
+
+<h2 id="setup">Set it up in CustomTunnel VPN</h2>
+<ol>
+  <li><strong>Unlock the Pro Pass.</strong> Per-app split tunneling is a Pro tool. Open the Home chip and watch a short rewarded video to unlock it for 6 hours; basic tunneling stays free.</li>
+  <li><strong>Open Nodes</strong> and edit the node you want to configure.</li>
+  <li><strong>Find Split tunneling</strong> in the node editor and choose <strong>Only selected apps</strong> or <strong>All except selected apps</strong>.</li>
+  <li><strong>Tick the apps</strong> you want to include or exclude.</li>
+  <li><strong>Save the profile</strong> and reconnect so the new route list takes effect.</li>
+</ol>
+<figure class="fig">
+  <img src="/assets/customtunnel/onboarding-gaming.webp" width="540" height="1200" alt="CustomTunnel VPN onboarding screen describing per-node routing, split tunneling, and UDPGW for games" loading="lazy" decoding="async" />
+  <figcaption>Each node keeps its own split-tunnel list, DNS, and transport settings.</figcaption>
+</figure>
+
+<h2 id="caveats">Privacy and security caveats</h2>
+<ul>
+  <li><strong>Bypassed apps see your real IP.</strong> Split tunneling is a routing choice, not a hiding feature. If a bypassed app connects directly, it reveals your network address to that service.</li>
+  <li><strong>DNS follows the VPN app.</strong> The app's DNS settings apply to traffic inside the tunnel; bypassed apps may use the network's DNS.</li>
+  <li><strong>It is not a firewall.</strong> Split tunneling does not stop an app from making its own network requests. Use Android's per-app network controls if you need to block an app.</li>
+  <li><strong>Some apps detect a VPN.</strong> A banking app inside the tunnel may still refuse to run; exclude it instead.</li>
+  <li><strong>Reconnect after changes.</strong> Android builds the route list when the VPN starts, so new selections apply on the next connection.</li>
+</ul>
+
+<h2 id="troubleshoot">Troubleshooting</h2>
+<ul>
+  <li><strong>An app still bypasses the VPN</strong> — confirm the mode. In "only selected apps" mode, an unticked app goes direct.</li>
+  <li><strong>A local device is unreachable</strong> — exclude the app that talks to it, or enable LAN bypass in Config.</li>
+  <li><strong>Changes have no effect</strong> — disconnect and reconnect after saving the node.</li>
+  <li><strong>An app disappears from the list</strong> — re-open the editor after installing new apps; the list is read from the system.</li>
+</ul>
+<p>Split tunneling works with any protocol the app supports: SSH, SlowDNS, VLESS, VMess, REALITY, Trojan, Shadowsocks, WireGuard, and Hysteria 2.</p>
+
+        <div class="cta-panel">
+          <div class="cta-copy">
+            <h2>Try CustomTunnel VPN on Android</h2>
+            <p>Free on Google Play for Android 7.0+. Bring your own server or subscription, import a node, and connect. No account required.</p>
+          </div>
+          <a class="btn btn-badge" target="_blank" rel="noopener noreferrer" href="https://play.google.com/store/apps/details?id=com.customtunnel.aiotunnelvpn">
+            <img class="gplay-badge" src="/assets/google-play-badge.svg" alt="Get it on Google Play" width="180" height="52" />
+          </a>
+        </div>
+        <div class="related">
+          <h2>Related guides</h2>
+          <ul><li><a href="/customtunnel/ssh-tunnel-android/">How to create an SSH tunnel on Android</a></li><li><a href="/customtunnel/v2ray-client-android/">V2Ray and Xray client for Android: setup guide</a></li><li><a href="/customtunnel/vpn-not-connecting-android/">VPN not connecting on Android? 10 fixes</a></li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+<section class="section" id="faq"><div class="container"><div class="article"><h2>Frequently asked questions</h2><div class="faq-list"><div class="faq-item"><h3>Is split tunneling safe?</h3><p>It is a routing feature, not a security boundary. Apps you bypass connect directly and expose your real IP to those services. Use include mode when you only want specific apps tunneled.</p></div><div class="faq-item"><h3>Does split tunneling work on Android without root?</h3><p>Yes. Android&#x27;s VpnService lets the VPN app select which apps use the tunnel, so no root is needed.</p></div><div class="faq-item"><h3>Is split tunneling free in CustomTunnel VPN?</h3><p>Basic tunneling is free. Per-app split tunneling is a Pro tool unlocked for 6 hours by watching a short rewarded video.</p></div><div class="faq-item"><h3>Does split tunneling work with WireGuard, VLESS, and SSH?</h3><p>Yes. The route list is applied to the app&#x27;s VPN interface, so it works with every protocol: SSH, SlowDNS, VLESS, VMess, REALITY, Trojan, Shadowsocks, WireGuard, and Hysteria 2.</p></div><div class="faq-item"><h3>Why does my bank app still detect a VPN?</h3><p>Exclude it from the tunnel or switch to include mode with only the apps you want. Some apps also check other signals and may still warn.</p></div></div></div></div></section>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="cols cols-5">
+        <div>
+          <img class="brand-logo" src="/assets/HighSpeedStudios_logo.svg" alt="HighSpeedStudios" />
+          <p style="margin-top:16px; max-width:360px;">Independent Android developer crafting focused, privacy-respecting apps for everyday tasks and secure connectivity.</p>
+        </div>
+        <div>
+          <h5>Apps</h5>
+          <a href="/customtunnel/">CustomTunnel VPN</a>
+          <a href="/pdfiles-merger.html">PDFiles Merger</a>
+          <a href="/onething-quran.html">OneThing Quran</a>
+          <a href="/deckview/">DeckView</a>
+        </div>
+        <div>
+          <h5>CustomTunnel guides</h5>
+          <a href="/customtunnel/ssh-tunnel-android/">SSH tunnel on Android</a>
+          <a href="/customtunnel/vless-vs-vmess/">VLESS vs VMess</a>
+          <a href="/customtunnel/v2ray-client-android/">V2Ray/Xray client</a>
+          <a href="/customtunnel/wireguard-vs-openvpn-android/">WireGuard vs OpenVPN</a>
+          <a href="/customtunnel/split-tunneling-android/">Split tunneling</a>
+          <a href="/customtunnel/vpn-not-connecting-android/">VPN won't connect</a>
+          <a href="/customtunnel/slowdns-dnstt-android/">SlowDNS and dnstt</a>
+        </div>
+        <div>
+          <h5>DeckView guides</h5>
+          <a href="/deckview/open-pptx-on-android/">Open a PPTX on Android</a>
+          <a href="/deckview/pptx-wont-open-android/">Fix a PPTX that won't open</a>
+          <a href="/deckview/view-powerpoint-without-office/">View without Office</a>
+          <a href="/deckview/present-pptx-from-phone/">Present from your phone</a>
+          <a href="/deckview/offline-pptx-viewer/">Offline viewing</a>
+          <a href="/deckview/pptx-vs-ppt/">PPTX vs PPT</a>
+        </div>
+        <div>
+          <h5>Company</h5>
+          <a href="/privacy-policy.html">Privacy Policy</a>
+          <a href="mailto:moodesigner.99@gmail.com">Contact</a>
+          <a target="_blank" rel="noopener noreferrer" href="https://play.google.com/store/apps/developer?id=HighSpeedStudios">Google Play</a>
+        </div>
+      </div>
+      <p class="copy">&copy; 2026 HighSpeedStudios. All rights reserved. &bull; <a href="/app-ads.txt">app-ads.txt</a> &bull; CustomTunnel VPN package: com.customtunnel.aiotunnelvpn</p>
+    </div>
+  </footer>
+  <script>
+    (function(){var b=document.querySelector('.nav-dropdown-btn'),m=document.querySelector('.nav-dropdown-menu');if(!b||!m)return;b.addEventListener('click',function(e){e.stopPropagation();var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false');});document.addEventListener('click',function(){m.classList.remove('open');b.setAttribute('aria-expanded','false');});})();
+  </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "@id": "https://highspeedstudios.space/customtunnel/split-tunneling-android/#article",
+  "headline": "Split tunneling on Android: route only the apps you choose",
+  "description": "Split tunneling on Android lets some apps use the VPN while others go direct. Learn how per-app routing works, when to use it, and how to set it up without root.",
+  "url": "https://highspeedstudios.space/customtunnel/split-tunneling-android/",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://highspeedstudios.space/customtunnel/split-tunneling-android/"
+  },
+  "datePublished": "2026-12-18",
+  "dateModified": "2026-12-18",
+  "inLanguage": "en",
+  "author": {
+    "@type": "Organization",
+    "@id": "https://highspeedstudios.space/#org",
+    "name": "HighSpeedStudios",
+    "url": "https://highspeedstudios.space/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://highspeedstudios.space/assets/HighSpeedStudios_logo.svg"
+    },
+    "email": "moodesigner.99@gmail.com",
+    "sameAs": [
+      "https://play.google.com/store/apps/developer?id=HighSpeedStudios"
+    ],
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "contactType": "customer support",
+      "email": "moodesigner.99@gmail.com"
+    }
+  },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://highspeedstudios.space/#org",
+    "name": "HighSpeedStudios",
+    "url": "https://highspeedstudios.space/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://highspeedstudios.space/assets/HighSpeedStudios_logo.svg"
+    },
+    "email": "moodesigner.99@gmail.com",
+    "sameAs": [
+      "https://play.google.com/store/apps/developer?id=HighSpeedStudios"
+    ],
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "contactType": "customer support",
+      "email": "moodesigner.99@gmail.com"
+    }
+  },
+  "about": {
+    "@id": "https://highspeedstudios.space/customtunnel/#app"
+  },
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "HighSpeedStudios",
+    "url": "https://highspeedstudios.space/"
+  },
+  "image": [
+    "https://highspeedstudios.space/assets/customtunnel/og.png"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "HighSpeedStudios",
+      "item": "https://highspeedstudios.space/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "CustomTunnel VPN",
+      "item": "https://highspeedstudios.space/customtunnel/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Split tunneling on Android: route only the apps you choose"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is split tunneling safe?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It is a routing feature, not a security boundary. Apps you bypass connect directly and expose your real IP to those services. Use include mode when you only want specific apps tunneled."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does split tunneling work on Android without root?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Android's VpnService lets the VPN app select which apps use the tunnel, so no root is needed."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is split tunneling free in CustomTunnel VPN?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Basic tunneling is free. Per-app split tunneling is a Pro tool unlocked for 6 hours by watching a short rewarded video."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does split tunneling work with WireGuard, VLESS, and SSH?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The route list is applied to the app's VPN interface, so it works with every protocol: SSH, SlowDNS, VLESS, VMess, REALITY, Trojan, Shadowsocks, WireGuard, and Hysteria 2."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does my bank app still detect a VPN?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Exclude it from the tunnel or switch to include mode with only the apps you want. Some apps also check other signals and may still warn."
+      }
+    }
+  ]
+}
+</script>
+</body>
+</html>

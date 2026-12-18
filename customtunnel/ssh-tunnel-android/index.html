@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>How to Create an SSH Tunnel on Android Without Root</title>
+  <meta name="description" content="Create an SSH tunnel on Android without root. Add your SSH server, pick a protocol, route all apps or only some, and connect through a real VPN interface." />
+  <link rel="canonical" href="https://highspeedstudios.space/customtunnel/ssh-tunnel-android/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#111111" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="HighSpeedStudios" />
+  <meta property="og:title" content="How to Create an SSH Tunnel on Android Without Root" />
+  <meta property="og:description" content="Create an SSH tunnel on Android without root. Add your SSH server, pick a protocol, route all apps or only some, and connect through a real VPN interface." />
+  <meta property="og:url" content="https://highspeedstudios.space/customtunnel/ssh-tunnel-android/" />
+  <meta property="og:image" content="https://highspeedstudios.space/assets/customtunnel/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="CustomTunnel VPN - 9-protocol VPN client for Android" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="How to Create an SSH Tunnel on Android Without Root" />
+  <meta name="twitter:description" content="Create an SSH tunnel on Android without root. Add your SSH server, pick a protocol, route all apps or only some, and connect through a real VPN interface." />
+  <meta name="twitter:image" content="https://highspeedstudios.space/assets/customtunnel/og.png" />
+  <link rel="icon" type="image/png" href="/assets/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <a href="/"><img class="brand-logo" src="/assets/HighSpeedStudios_logo.svg" alt="HighSpeedStudios" /></a>
+      <nav class="nav-links">
+        <div class="nav-dropdown">
+          <button class="nav-dropdown-btn" aria-haspopup="true" aria-expanded="false">Apps
+            <svg class="ico-dropdown" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="nav-dropdown-menu" role="menu">
+            <a href="/customtunnel/" role="menuitem"><img src="/assets/customtunnel/icon-192.png" alt="" class="dd-icon" /> CustomTunnel VPN</a>
+            <a href="/pdfiles-merger.html" role="menuitem"><img src="/assets/pdfiles_merger.png" alt="" class="dd-icon" /> PDFiles Merger</a>
+            <a href="/onething-quran.html" role="menuitem"><img src="/assets/onething_quran.png" alt="" class="dd-icon" /> OneThing Quran</a>
+            <a href="/deckview/" role="menuitem"><img src="/assets/deckview/icon-192.png" alt="" class="dd-icon" /> DeckView - PPTX Viewer</a>
+          </div>
+        </div>
+        <a href="/#about">About</a>
+        <a href="/privacy-policy.html">Privacy</a>
+        <a target="_blank" rel="noopener noreferrer" href="https://play.google.com/store/apps/developer?id=HighSpeedStudios">Google Play</a>
+      </nav>
+    </div>
+  </header>
+
+<nav class="breadcrumbs" aria-label="Breadcrumb"><div class="container"><a href="/">HighSpeedStudios</a><span aria-hidden="true"> / </span><a href="/customtunnel/">CustomTunnel VPN</a><span aria-hidden="true"> / </span><span aria-current="page">How to create an SSH tunnel on Android</span></div></nav>
+  <section class="page-head">
+    <div class="container">
+      <h1>How to create an SSH tunnel on Android</h1>
+      <p class="standfirst">An SSH tunnel turns a normal SSH login into a private route for your phone's traffic. You do not need root, and you do not need a special VPN server; an SSH account you already control is enough.</p>
+      <p class="page-meta">By the HighSpeedStudios team, the developers of CustomTunnel VPN &middot; Updated <time datetime="2026-12-18">18 December 2026</time> &middot; <a href="/customtunnel/">About CustomTunnel VPN</a></p>
+      <div class="article">
+        <div class="answer"><p>Install an SSH tunnel client such as CustomTunnel VPN, add your server's host, port, username, and password or private key, choose SSH, then tap Connect and approve Android's VPN prompt. No root is required.</p></div>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <div class="article">
+        <div class="toc"><p>On this page</p><ol><li><a href="#what-is">What an SSH tunnel does</a></li><li><a href="#what-you-need">What you need</a></li><li><a href="#steps">Step by step</a></li><li><a href="#udp">UDP, games, and voice calls</a></li><li><a href="#ssh-vs-slowdns">SSH vs SlowDNS</a></li><li><a href="#split">Route only some apps</a></li><li><a href="#problems">Common problems</a></li><li><a href="#faq">Frequently asked questions</a></li></ol></div>
+        
+<h2 id="what-is">What an SSH tunnel does</h2>
+<p>SSH (Secure Shell) is the protocol most servers use for encrypted remote login. A tunnel client reuses that login to carry other traffic. On Android, an SSH tunnel app asks the system to create a VPN interface through <code>VpnService</code> and forwards the device's TCP connections through the SSH server using port forwarding.</p>
+<p>The result is a full-device tunnel, not just a proxy inside one browser. Apps send traffic to the phone's VPN interface; the client forwards it over SSH; the server makes the outbound connection on your behalf.</p>
+<p>One limit matters from the start: SSH carries TCP, not UDP. Game traffic, voice calls, and some video apps use UDP, which needs an extra UDP gateway (explained below).</p>
+
+<h2 id="what-you-need">What you need before you start</h2>
+<ul>
+  <li><strong>An SSH server you are allowed to use</strong> — a VPS, a home server running OpenSSH, or an SSH account from a provider.</li>
+  <li><strong>The server address and port.</strong> The default is 22; many providers use a custom port such as 443 or 2222.</li>
+  <li><strong>A username</strong> and either a <strong>password</strong> or a <strong>private key</strong>.</li>
+  <li><strong>Android 7.0 or newer</strong> and CustomTunnel VPN from Google Play.</li>
+  <li><strong>No root.</strong> Android's own VPN service handles routing.</li>
+</ul>
+<div class="callout">
+  <p><strong>Server checklist:</strong> TCP forwarding must be allowed on the server (<code>AllowTcpForwarding yes</code> in <code>sshd_config</code>, which is the OpenSSH default). If you use a provider's SSH account, this is normally already configured.</p>
+</div>
+
+<h2 id="steps">Step by step: create the tunnel on Android</h2>
+<ol>
+  <li><strong>Install CustomTunnel VPN</strong> from Google Play and open it.</li>
+  <li><strong>Go to Nodes</strong> and tap <strong>Add node</strong>.</li>
+  <li><strong>Choose SSH</strong> as the protocol.</li>
+  <li><strong>Enter the details:</strong> a profile name you will recognize, the server host or IP, the port, the username, and the password or private key.</li>
+  <li><strong>Optional:</strong> set a custom payload or SNI host, DNS, or an HTTP payload if your server or network needs one.</li>
+  <li><strong>Tap Save profile</strong>, then select the node on the Home screen.</li>
+  <li><strong>Tap Connect</strong> and approve Android's VPN permission dialog the first time.</li>
+</ol>
+<figure class="fig">
+  <img src="/assets/customtunnel/home.webp" width="540" height="1200" alt="CustomTunnel VPN Home screen showing a disconnected SSH node named Tokyo Edge, upload and download counters, and a Connect button" loading="lazy" decoding="async" />
+  <figcaption>The Home screen: status diamond, traffic counters, active node, and a one-tap Connect button.</figcaption>
+</figure>
+<p>When the status shows CONNECTED, traffic from the selected apps is going through the SSH server. Tap Disconnect, or use the Quick Settings tile, to stop.</p>
+
+<h2 id="udp">UDP, games, and voice calls over SSH</h2>
+<p>SSH only forwards TCP. If you open a game, a voice chat, or an app that relies on UDP while connected, those packets have nowhere to go unless a UDP gateway such as <code>badvpn-udpgw</code> is running on the server.</p>
+<p>In CustomTunnel VPN, enable the UDP gateway in the node's advanced settings (Gaming Mode) and enter the gateway host and port. The client then carries UDP inside the SSH connection. This is part of the Pro Pass and is mainly useful over SSH and SlowDNS, which cannot carry UDP on their own.</p>
+
+<h2 id="ssh-vs-slowdns">SSH vs SlowDNS: which tunnel?</h2>
+<div class="table-wrap">
+<table class="cmp">
+  <thead><tr><th>&nbsp;</th><th>SSH</th><th>SlowDNS (dnstt)</th></tr></thead>
+  <tbody>
+    <tr><td>Transport</td><td>TCP over an SSH login</td><td>TCP inside DNS queries</td></tr>
+    <tr><td>Typical speed</td><td>Good; limited by server and network</td><td>Slow; DNS is a narrow pipe</td></tr>
+    <tr><td>UDP support</td><td>Via UDP gateway</td><td>Via UDP gateway</td></tr>
+    <tr><td>Works when only DNS is open</td><td>No</td><td class="yes">Yes</td></tr>
+    <tr><td>Requirements</td><td>SSH account</td><td>dnstt server, domain, public key, SSH login</td></tr>
+    <tr><td>Best for</td><td>Everyday tunneling</td><td>Restrictive networks</td></tr>
+  </tbody>
+</table>
+</div>
+<p><a href="/customtunnel/slowdns-dnstt-android/">How SlowDNS and dnstt work on Android &rarr;</a></p>
+
+<h2 id="split">Route only some apps</h2>
+<p>By default every app uses the tunnel. If you want banking apps or local devices to stay on your normal connection, use split tunneling. In the node editor choose a split mode and pick the apps; this is part of the Pro Pass.</p>
+<p><a href="/customtunnel/split-tunneling-android/">How split tunneling works on Android &rarr;</a></p>
+
+<h2 id="problems">Common SSH tunnel problems</h2>
+<ul>
+  <li><strong>Authentication failed</strong> — re-enter the password or key. Copy-paste can add trailing spaces.</li>
+  <li><strong>Connection timed out</strong> — the port may be blocked on mobile data or by the server firewall. Try port 443 if your server listens there.</li>
+  <li><strong>Connected but no internet</strong> — check DNS. Try a preset DNS such as Cloudflare, or lower the MTU from 1500 to 1400.</li>
+  <li><strong>Some apps do not work</strong> — they may need UDP. Enable the UDP gateway.</li>
+  <li><strong>Kill switch is active</strong> — after a failed handshake, traffic is held on purpose. Retry or tap Disconnect.</li>
+</ul>
+<p><a href="/customtunnel/vpn-not-connecting-android/">The full VPN troubleshooting guide &rarr;</a></p>
+
+        <div class="cta-panel">
+          <div class="cta-copy">
+            <h2>Try CustomTunnel VPN on Android</h2>
+            <p>Free on Google Play for Android 7.0+. Bring your own server or subscription, import a node, and connect. No account required.</p>
+          </div>
+          <a class="btn btn-badge" target="_blank" rel="noopener noreferrer" href="https://play.google.com/store/apps/details?id=com.customtunnel.aiotunnelvpn">
+            <img class="gplay-badge" src="/assets/google-play-badge.svg" alt="Get it on Google Play" width="180" height="52" />
+          </a>
+        </div>
+        <div class="related">
+          <h2>Related guides</h2>
+          <ul><li><a href="/customtunnel/split-tunneling-android/">Split tunneling on Android: per-app VPN</a></li><li><a href="/customtunnel/slowdns-dnstt-android/">SlowDNS on Android: DNS tunneling with dnstt</a></li><li><a href="/customtunnel/vpn-not-connecting-android/">VPN not connecting on Android? 10 fixes</a></li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+<section class="section" id="faq"><div class="container"><div class="article"><h2>Frequently asked questions</h2><div class="faq-list"><div class="faq-item"><h3>Can I create an SSH tunnel on Android without root?</h3><p>Yes. Android&#x27;s VpnService lets an app create a VPN interface without root. CustomTunnel VPN uses it to route TCP traffic through your SSH server.</p></div><div class="faq-item"><h3>Does an SSH tunnel encrypt all my phone traffic?</h3><p>Traffic that enters the tunnel is encrypted between your phone and the SSH server. Traffic from apps you exclude with split tunneling is not. Beyond the server, traffic follows normal internet rules.</p></div><div class="faq-item"><h3>What port does an SSH tunnel use?</h3><p>The SSH server&#x27;s port, usually 22. Many providers use a custom port such as 443 or 2222 to avoid blocked ports.</p></div><div class="faq-item"><h3>Does SSH tunneling support UDP?</h3><p>Not by itself. SSH forwards TCP only. To carry UDP for games and voice calls, enable the UDP gateway in the node settings and point it at a badvpn-udpgw server.</p></div><div class="faq-item"><h3>Can I use a private key instead of a password?</h3><p>Yes. Paste the private key into the Private key field. If the key is encrypted, enter its passphrase in the password field.</p></div></div></div></div></section>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="cols cols-5">
+        <div>
+          <img class="brand-logo" src="/assets/HighSpeedStudios_logo.svg" alt="HighSpeedStudios" />
+          <p style="margin-top:16px; max-width:360px;">Independent Android developer crafting focused, privacy-respecting apps for everyday tasks and secure connectivity.</p>
+        </div>
+        <div>
+          <h5>Apps</h5>
+          <a href="/customtunnel/">CustomTunnel VPN</a>
+          <a href="/pdfiles-merger.html">PDFiles Merger</a>
+          <a href="/onething-quran.html">OneThing Quran</a>
+          <a href="/deckview/">DeckView</a>
+        </div>
+        <div>
+          <h5>CustomTunnel guides</h5>
+          <a href="/customtunnel/ssh-tunnel-android/">SSH tunnel on Android</a>
+          <a href="/customtunnel/vless-vs-vmess/">VLESS vs VMess</a>
+          <a href="/customtunnel/v2ray-client-android/">V2Ray/Xray client</a>
+          <a href="/customtunnel/wireguard-vs-openvpn-android/">WireGuard vs OpenVPN</a>
+          <a href="/customtunnel/split-tunneling-android/">Split tunneling</a>
+          <a href="/customtunnel/vpn-not-connecting-android/">VPN won't connect</a>
+          <a href="/customtunnel/slowdns-dnstt-android/">SlowDNS and dnstt</a>
+        </div>
+        <div>
+          <h5>DeckView guides</h5>
+          <a href="/deckview/open-pptx-on-android/">Open a PPTX on Android</a>
+          <a href="/deckview/pptx-wont-open-android/">Fix a PPTX that won't open</a>
+          <a href="/deckview/view-powerpoint-without-office/">View without Office</a>
+          <a href="/deckview/present-pptx-from-phone/">Present from your phone</a>
+          <a href="/deckview/offline-pptx-viewer/">Offline viewing</a>
+          <a href="/deckview/pptx-vs-ppt/">PPTX vs PPT</a>
+        </div>
+        <div>
+          <h5>Company</h5>
+          <a href="/privacy-policy.html">Privacy Policy</a>
+          <a href="mailto:moodesigner.99@gmail.com">Contact</a>
+          <a target="_blank" rel="noopener noreferrer" href="https://play.google.com/store/apps/developer?id=HighSpeedStudios">Google Play</a>
+        </div>
+      </div>
+      <p class="copy">&copy; 2026 HighSpeedStudios. All rights reserved. &bull; <a href="/app-ads.txt">app-ads.txt</a> &bull; CustomTunnel VPN package: com.customtunnel.aiotunnelvpn</p>
+    </div>
+  </footer>
+  <script>
+    (function(){var b=document.querySelector('.nav-dropdown-btn'),m=document.querySelector('.nav-dropdown-menu');if(!b||!m)return;b.addEventListener('click',function(e){e.stopPropagation();var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false');});document.addEventListener('click',function(){m.classList.remove('open');b.setAttribute('aria-expanded','false');});})();
+  </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "@id": "https://highspeedstudios.space/customtunnel/ssh-tunnel-android/#article",
+  "headline": "How to create an SSH tunnel on Android",
+  "description": "Create an SSH tunnel on Android without root. Add your SSH server, pick a protocol, route all apps or only some, and connect through a real VPN interface.",
+  "url": "https://highspeedstudios.space/customtunnel/ssh-tunnel-android/",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://highspeedstudios.space/customtunnel/ssh-tunnel-android/"
+  },
+  "datePublished": "2026-12-18",
+  "dateModified": "2026-12-18",
+  "inLanguage": "en",
+  "author": {
+    "@type": "Organization",
+    "@id": "https://highspeedstudios.space/#org",
+    "name": "HighSpeedStudios",
+    "url": "https://highspeedstudios.space/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://highspeedstudios.space/assets/HighSpeedStudios_logo.svg"
+    },
+    "email": "moodesigner.99@gmail.com",
+    "sameAs": [
+      "https://play.google.com/store/apps/developer?id=HighSpeedStudios"
+    ],
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "contactType": "customer support",
+      "email": "moodesigner.99@gmail.com"
+    }
+  },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://highspeedstudios.space/#org",
+    "name": "HighSpeedStudios",
+    "url": "https://highspeedstudios.space/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://highspeedstudios.space/assets/HighSpeedStudios_logo.svg"
+    },
+    "email": "moodesigner.99@gmail.com",
+    "sameAs": [
+      "https://play.google.com/store/apps/developer?id=HighSpeedStudios"
+    ],
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "contactType": "customer support",
+      "email": "moodesigner.99@gmail.com"
+    }
+  },
+  "about": {
+    "@id": "https://highspeedstudios.space/customtunnel/#app"
+  },
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "HighSpeedStudios",
+    "url": "https://highspeedstudios.space/"
+  },
+  "image": [
+    "https://highspeedstudios.space/assets/customtunnel/og.png"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "HighSpeedStudios",
+      "item": "https://highspeedstudios.space/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "CustomTunnel VPN",
+      "item": "https://highspeedstudios.space/customtunnel/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "How to create an SSH tunnel on Android"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Can I create an SSH tunnel on Android without root?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Android's VpnService lets an app create a VPN interface without root. CustomTunnel VPN uses it to route TCP traffic through your SSH server."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does an SSH tunnel encrypt all my phone traffic?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Traffic that enters the tunnel is encrypted between your phone and the SSH server. Traffic from apps you exclude with split tunneling is not. Beyond the server, traffic follows normal internet rules."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What port does an SSH tunnel use?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The SSH server's port, usually 22. Many providers use a custom port such as 443 or 2222 to avoid blocked ports."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does SSH tunneling support UDP?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not by itself. SSH forwards TCP only. To carry UDP for games and voice calls, enable the UDP gateway in the node settings and point it at a badvpn-udpgw server."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use a private key instead of a password?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Paste the private key into the Private key field. If the key is encrypted, enter its passphrase in the password field."
+      }
+    }
+  ]
+}
+</script>
+</body>
+</html>

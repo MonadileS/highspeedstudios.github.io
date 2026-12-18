@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>How to Use SlowDNS on Android: dnstt DNS Tunneling</title>
+  <meta name="description" content="SlowDNS tunnels TCP over DNS using dnstt for networks that block most traffic. Learn what you need, how to configure it on Android, and what speed to expect." />
+  <link rel="canonical" href="https://highspeedstudios.space/customtunnel/slowdns-dnstt-android/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#111111" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="HighSpeedStudios" />
+  <meta property="og:title" content="How to Use SlowDNS on Android: dnstt DNS Tunneling" />
+  <meta property="og:description" content="SlowDNS tunnels TCP over DNS using dnstt for networks that block most traffic. Learn what you need, how to configure it on Android, and what speed to expect." />
+  <meta property="og:url" content="https://highspeedstudios.space/customtunnel/slowdns-dnstt-android/" />
+  <meta property="og:image" content="https://highspeedstudios.space/assets/customtunnel/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="CustomTunnel VPN - 9-protocol VPN client for Android" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="How to Use SlowDNS on Android: dnstt DNS Tunneling" />
+  <meta name="twitter:description" content="SlowDNS tunnels TCP over DNS using dnstt for networks that block most traffic. Learn what you need, how to configure it on Android, and what speed to expect." />
+  <meta name="twitter:image" content="https://highspeedstudios.space/assets/customtunnel/og.png" />
+  <link rel="icon" type="image/png" href="/assets/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <a href="/"><img class="brand-logo" src="/assets/HighSpeedStudios_logo.svg" alt="HighSpeedStudios" /></a>
+      <nav class="nav-links">
+        <div class="nav-dropdown">
+          <button class="nav-dropdown-btn" aria-haspopup="true" aria-expanded="false">Apps
+            <svg class="ico-dropdown" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="nav-dropdown-menu" role="menu">
+            <a href="/customtunnel/" role="menuitem"><img src="/assets/customtunnel/icon-192.png" alt="" class="dd-icon" /> CustomTunnel VPN</a>
+            <a href="/pdfiles-merger.html" role="menuitem"><img src="/assets/pdfiles_merger.png" alt="" class="dd-icon" /> PDFiles Merger</a>
+            <a href="/onething-quran.html" role="menuitem"><img src="/assets/onething_quran.png" alt="" class="dd-icon" /> OneThing Quran</a>
+            <a href="/deckview/" role="menuitem"><img src="/assets/deckview/icon-192.png" alt="" class="dd-icon" /> DeckView - PPTX Viewer</a>
+          </div>
+        </div>
+        <a href="/#about">About</a>
+        <a href="/privacy-policy.html">Privacy</a>
+        <a target="_blank" rel="noopener noreferrer" href="https://play.google.com/store/apps/developer?id=HighSpeedStudios">Google Play</a>
+      </nav>
+    </div>
+  </header>
+
+<nav class="breadcrumbs" aria-label="Breadcrumb"><div class="container"><a href="/">HighSpeedStudios</a><span aria-hidden="true"> / </span><a href="/customtunnel/">CustomTunnel VPN</a><span aria-hidden="true"> / </span><span aria-current="page">SlowDNS on Android: DNS tunneling with dnstt</span></div></nav>
+  <section class="page-head">
+    <div class="container">
+      <h1>SlowDNS on Android: DNS tunneling with dnstt</h1>
+      <p class="standfirst">When a Wi-Fi network allows DNS but blocks almost everything else, a DNS tunnel can still get a connection through. SlowDNS is the slowest option in the app, and sometimes the only one that works.</p>
+      <p class="page-meta">By the HighSpeedStudios team, the developers of CustomTunnel VPN &middot; Updated <time datetime="2026-12-18">18 December 2026</time> &middot; <a href="/customtunnel/">About CustomTunnel VPN</a></p>
+      <div class="article">
+        <div class="answer"><p>SlowDNS sends TCP traffic inside DNS queries using dnstt. You need a dnstt server with a domain and its public key, plus an SSH login. Add a SlowDNS node in CustomTunnel VPN with the tunnel domain, resolver, server public key, and SSH credentials, then connect.</p></div>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <div class="article">
+        <div class="toc"><p>On this page</p><ol><li><a href="#what">What SlowDNS and dnstt are</a></li><li><a href="#when">When it helps</a></li><li><a href="#need">What you need</a></li><li><a href="#steps">Set up a SlowDNS node</a></li><li><a href="#speed">What speed to expect</a></li><li><a href="#udpgw">UDP and gaming over SlowDNS</a></li><li><a href="#problems">Common problems</a></li><li><a href="#faq">Frequently asked questions</a></li></ol></div>
+        
+<h2 id="what">What SlowDNS and dnstt are</h2>
+<p>DNS tunneling hides another protocol inside DNS queries and responses. A client asks a DNS resolver for specially crafted names; the resolver forwards them to an authoritative server you control; that server answers with data from the tunnel. Because almost every network allows DNS, the tunnel can survive where normal VPN ports are blocked.</p>
+<p><strong>dnstt</strong> is a modern DNS tunnel that carries TCP streams inside DNS. "SlowDNS" in CustomTunnel VPN is the profile type that uses the bundled dnstt library and then runs an SSH login over the tunnel. It is a real connection, not a browser trick.</p>
+
+<h2 id="when">When it helps</h2>
+<ul>
+  <li>Public Wi-Fi that blocks VPN ports but still resolves DNS.</li>
+  <li>Captive portals or networks where UDP is blocked and TCP to most ports times out.</li>
+  <li>Emergency access to a server you control when other protocols fail.</li>
+</ul>
+<p>It is not for streaming, large downloads, or video calls. Use it when you need connectivity, then switch back to a faster protocol when the network allows it.</p>
+
+<h2 id="need">What you need</h2>
+<ul>
+  <li><strong>A domain</strong> delegated to a dnstt server, with a tunnel zone such as <code>t.example.com</code>.</li>
+  <li><strong>The dnstt server's public key</strong> (64 hex characters).</li>
+  <li><strong>A DNS resolver</strong> the phone can reach, written as <code>udp://1.1.1.1:53</code>, <code>dot://1.1.1.1:853</code>, or <code>https://1.1.1.1/dns-query</code>.</li>
+  <li><strong>An SSH login</strong> on the dnstt server: username and password or private key.</li>
+  <li><strong>Android 7.0+</strong> and CustomTunnel VPN. No root is needed.</li>
+</ul>
+
+<h2 id="steps">Set up a SlowDNS node</h2>
+<ol>
+  <li><strong>Open Nodes &rarr; Add node</strong> and choose <strong>SlowDNS</strong> as the protocol.</li>
+  <li><strong>Enter the host and port</strong> for the SSH login carried over the tunnel, and the username and password or private key.</li>
+  <li><strong>Open the DNS tunnel section</strong> and fill in the tunnel domain, the resolver, and the server public key exactly as provided.</li>
+  <li><strong>Optional:</strong> enable the UDP gateway if you need UDP over the tunnel.</li>
+  <li><strong>Save the profile</strong>, select it on Home, and tap <strong>Connect</strong>.</li>
+</ol>
+<div class="callout">
+  <p><strong>Resolver formats:</strong> <code>udp://1.1.1.1:53</code>, <code>dot://1.1.1.1:853</code>, or <code>https://1.1.1.1/dns-query</code>. Use a resolver that allows the DNS queries your server needs; some public resolvers rate-limit or block tunneling patterns.</p>
+</div>
+
+<h2 id="speed">What speed to expect</h2>
+<p>DNS is a narrow channel: each query and response carries a small amount of data and must make a round trip to the resolver and your server. Expect web pages to load slowly and large transfers to be impractical. Latency is high even on a fast connection because every packet is wrapped in DNS.</p>
+<p>If speed matters more than reachability, use VLESS + REALITY or Trojan over TLS, which look like normal HTTPS traffic and are much faster on networks that do not block them.</p>
+
+<h2 id="udpgw">UDP and gaming over SlowDNS</h2>
+<p>SlowDNS carries TCP. For UDP, enable the UDP gateway (Gaming Mode) in the node and point it at a badvpn-udpgw server. This lets games and voice apps send UDP inside the tunnel, with the same slow DNS transport underneath. Gaming over SlowDNS is only practical for turn-based or lightweight use.</p>
+
+<h2 id="problems">Common problems</h2>
+<ul>
+  <li><strong>The node will not save</strong> — the tunnel domain, resolver, public key, and SSH username are all required. Check for trailing spaces.</li>
+  <li><strong>No response from the DNS tunnel</strong> — confirm the domain is delegated to your dnstt server and the public key matches it.</li>
+  <li><strong>Works on one resolver, fails on another</strong> — some resolvers treat unusual DNS queries as abuse. Try another resolver or DoT/DoH.</li>
+  <li><strong>Connects then stalls</strong> — the DNS path may be lossy. Retry; for large downloads switch protocols.</li>
+  <li><strong>Authentication fails</strong> — the SSH login is separate from the dnstt key. Re-check the SSH username and password or key.</li>
+</ul>
+<div class="callout callout-warn">
+  <p><strong>Use responsibly.</strong> Tunnel only through domains and servers you are authorized to use, and follow the network provider's rules and local law.</p>
+</div>
+
+        <div class="cta-panel">
+          <div class="cta-copy">
+            <h2>Try CustomTunnel VPN on Android</h2>
+            <p>Free on Google Play for Android 7.0+. Bring your own server or subscription, import a node, and connect. No account required.</p>
+          </div>
+          <a class="btn btn-badge" target="_blank" rel="noopener noreferrer" href="https://play.google.com/store/apps/details?id=com.customtunnel.aiotunnelvpn">
+            <img class="gplay-badge" src="/assets/google-play-badge.svg" alt="Get it on Google Play" width="180" height="52" />
+          </a>
+        </div>
+        <div class="related">
+          <h2>Related guides</h2>
+          <ul><li><a href="/customtunnel/ssh-tunnel-android/">How to create an SSH tunnel on Android</a></li><li><a href="/customtunnel/vpn-not-connecting-android/">VPN not connecting on Android? 10 fixes</a></li><li><a href="/customtunnel/split-tunneling-android/">Split tunneling on Android: per-app VPN</a></li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+<section class="section" id="faq"><div class="container"><div class="article"><h2>Frequently asked questions</h2><div class="faq-list"><div class="faq-item"><h3>What is SlowDNS?</h3><p>SlowDNS is a DNS tunneling mode in CustomTunnel VPN that uses dnstt to carry TCP traffic inside DNS queries, usually to reach networks that block normal VPN traffic.</p></div><div class="faq-item"><h3>Why is SlowDNS so slow?</h3><p>Every packet makes a round trip through a DNS resolver and the server, and DNS messages are small. That makes DNS tunneling much slower than a normal tunnel.</p></div><div class="faq-item"><h3>Does SlowDNS need root on Android?</h3><p>No. CustomTunnel VPN uses Android&#x27;s VpnService and the bundled dnstt library, so root is not required.</p></div><div class="faq-item"><h3>Does SlowDNS support UDP?</h3><p>SlowDNS carries TCP. To send UDP, enable the UDP gateway in the node settings and connect it to a badvpn-udpgw server.</p></div><div class="faq-item"><h3>Can I use my own dnstt server?</h3><p>Yes. You need a domain delegated to the dnstt server, its public key, a DNS resolver, and an SSH login on that server.</p></div></div></div></div></section>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="cols cols-5">
+        <div>
+          <img class="brand-logo" src="/assets/HighSpeedStudios_logo.svg" alt="HighSpeedStudios" />
+          <p style="margin-top:16px; max-width:360px;">Independent Android developer crafting focused, privacy-respecting apps for everyday tasks and secure connectivity.</p>
+        </div>
+        <div>
+          <h5>Apps</h5>
+          <a href="/customtunnel/">CustomTunnel VPN</a>
+          <a href="/pdfiles-merger.html">PDFiles Merger</a>
+          <a href="/onething-quran.html">OneThing Quran</a>
+          <a href="/deckview/">DeckView</a>
+        </div>
+        <div>
+          <h5>CustomTunnel guides</h5>
+          <a href="/customtunnel/ssh-tunnel-android/">SSH tunnel on Android</a>
+          <a href="/customtunnel/vless-vs-vmess/">VLESS vs VMess</a>
+          <a href="/customtunnel/v2ray-client-android/">V2Ray/Xray client</a>
+          <a href="/customtunnel/wireguard-vs-openvpn-android/">WireGuard vs OpenVPN</a>
+          <a href="/customtunnel/split-tunneling-android/">Split tunneling</a>
+          <a href="/customtunnel/vpn-not-connecting-android/">VPN won't connect</a>
+          <a href="/customtunnel/slowdns-dnstt-android/">SlowDNS and dnstt</a>
+        </div>
+        <div>
+          <h5>DeckView guides</h5>
+          <a href="/deckview/open-pptx-on-android/">Open a PPTX on Android</a>
+          <a href="/deckview/pptx-wont-open-android/">Fix a PPTX that won't open</a>
+          <a href="/deckview/view-powerpoint-without-office/">View without Office</a>
+          <a href="/deckview/present-pptx-from-phone/">Present from your phone</a>
+          <a href="/deckview/offline-pptx-viewer/">Offline viewing</a>
+          <a href="/deckview/pptx-vs-ppt/">PPTX vs PPT</a>
+        </div>
+        <div>
+          <h5>Company</h5>
+          <a href="/privacy-policy.html">Privacy Policy</a>
+          <a href="mailto:moodesigner.99@gmail.com">Contact</a>
+          <a target="_blank" rel="noopener noreferrer" href="https://play.google.com/store/apps/developer?id=HighSpeedStudios">Google Play</a>
+        </div>
+      </div>
+      <p class="copy">&copy; 2026 HighSpeedStudios. All rights reserved. &bull; <a href="/app-ads.txt">app-ads.txt</a> &bull; CustomTunnel VPN package: com.customtunnel.aiotunnelvpn</p>
+    </div>
+  </footer>
+  <script>
+    (function(){var b=document.querySelector('.nav-dropdown-btn'),m=document.querySelector('.nav-dropdown-menu');if(!b||!m)return;b.addEventListener('click',function(e){e.stopPropagation();var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false');});document.addEventListener('click',function(){m.classList.remove('open');b.setAttribute('aria-expanded','false');});})();
+  </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "@id": "https://highspeedstudios.space/customtunnel/slowdns-dnstt-android/#article",
+  "headline": "SlowDNS on Android: DNS tunneling with dnstt",
+  "description": "SlowDNS tunnels TCP over DNS using dnstt for networks that block most traffic. Learn what you need, how to configure it on Android, and what speed to expect.",
+  "url": "https://highspeedstudios.space/customtunnel/slowdns-dnstt-android/",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://highspeedstudios.space/customtunnel/slowdns-dnstt-android/"
+  },
+  "datePublished": "2026-12-18",
+  "dateModified": "2026-12-18",
+  "inLanguage": "en",
+  "author": {
+    "@type": "Organization",
+    "@id": "https://highspeedstudios.space/#org",
+    "name": "HighSpeedStudios",
+    "url": "https://highspeedstudios.space/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://highspeedstudios.space/assets/HighSpeedStudios_logo.svg"
+    },
+    "email": "moodesigner.99@gmail.com",
+    "sameAs": [
+      "https://play.google.com/store/apps/developer?id=HighSpeedStudios"
+    ],
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "contactType": "customer support",
+      "email": "moodesigner.99@gmail.com"
+    }
+  },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://highspeedstudios.space/#org",
+    "name": "HighSpeedStudios",
+    "url": "https://highspeedstudios.space/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://highspeedstudios.space/assets/HighSpeedStudios_logo.svg"
+    },
+    "email": "moodesigner.99@gmail.com",
+    "sameAs": [
+      "https://play.google.com/store/apps/developer?id=HighSpeedStudios"
+    ],
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "contactType": "customer support",
+      "email": "moodesigner.99@gmail.com"
+    }
+  },
+  "about": {
+    "@id": "https://highspeedstudios.space/customtunnel/#app"
+  },
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "HighSpeedStudios",
+    "url": "https://highspeedstudios.space/"
+  },
+  "image": [
+    "https://highspeedstudios.space/assets/customtunnel/og.png"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "HighSpeedStudios",
+      "item": "https://highspeedstudios.space/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "CustomTunnel VPN",
+      "item": "https://highspeedstudios.space/customtunnel/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "SlowDNS on Android: DNS tunneling with dnstt"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is SlowDNS?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "SlowDNS is a DNS tunneling mode in CustomTunnel VPN that uses dnstt to carry TCP traffic inside DNS queries, usually to reach networks that block normal VPN traffic."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is SlowDNS so slow?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Every packet makes a round trip through a DNS resolver and the server, and DNS messages are small. That makes DNS tunneling much slower than a normal tunnel."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does SlowDNS need root on Android?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. CustomTunnel VPN uses Android's VpnService and the bundled dnstt library, so root is not required."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does SlowDNS support UDP?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "SlowDNS carries TCP. To send UDP, enable the UDP gateway in the node settings and connect it to a badvpn-udpgw server."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use my own dnstt server?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. You need a domain delegated to the dnstt server, its public key, a DNS resolver, and an SSH login on that server."
+      }
+    }
+  ]
+}
+</script>
+</body>
+</html>
