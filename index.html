@@ -7,12 +7,20 @@
   <meta name="description" content="HighSpeedStudios builds focused Android apps: CustomTunnel VPN (9 protocols), DeckView PPTX viewer, PDFiles Merger, and OneThing Quran. Free, no accounts." />
   <link rel="canonical" href="https://highspeedstudios.space/" />
   <meta name="msvalidate.01" content="4D90D495615C469F73E303C7FD6B0A62" />
+  <meta name="theme-color" content="#ffffff" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="HighSpeedStudios" />
   <meta property="og:title" content="HighSpeedStudios — Android Apps for Speed and Privacy" />
   <meta property="og:description" content="Focused Android apps: CustomTunnel VPN (9 protocols), DeckView PPTX viewer, PDFiles Merger, and OneThing Quran. Free, no accounts." />
   <meta property="og:url" content="https://highspeedstudios.space/" />
-  <meta property="og:image" content="https://highspeedstudios.space/assets/deckview/og.png" />
+  <meta property="og:image" content="https://highspeedstudios.space/assets/og-home.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="HighSpeedStudios — four focused Android apps on Google Play" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="HighSpeedStudios — Android Apps for Speed and Privacy" />
+  <meta name="twitter:description" content="Focused Android apps: CustomTunnel VPN (9 protocols), DeckView PPTX viewer, PDFiles Merger, and OneThing Quran. Free, no accounts." />
+  <meta name="twitter:image" content="https://highspeedstudios.space/assets/og-home.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -24,8 +32,8 @@
 
   <header class="site-header">
     <div class="inner">
-      <a href="/"><img class="brand-logo" src="assets/HighSpeedStudios_logo.svg" alt="HighSpeedStudios" /></a>
-      <nav class="nav-links">
+      <a href="/" aria-label="HighSpeedStudios home"><img class="brand-logo" src="assets/HighSpeedStudios_logo.svg" alt="HighSpeedStudios" /></a>
+      <nav class="nav-links" aria-label="Primary">
         <div class="nav-dropdown">
           <button class="nav-dropdown-btn" aria-haspopup="true" aria-expanded="false">Apps <i data-lucide="chevron-down" class="ico-dropdown"></i></button>
           <div class="nav-dropdown-menu" role="menu">
@@ -35,6 +43,7 @@
             <a href="deckview/" role="menuitem"><img src="assets/deckview/icon-192.png" alt="" class="dd-icon" /> DeckView — PPTX Viewer</a>
           </div>
         </div>
+        <a href="#guides">Guides</a>
         <a href="#about">About</a>
         <a href="privacy-policy.html">Privacy</a>
         <a target="_blank" rel="noopener noreferrer" href="https://play.google.com/store/apps/developer?id=HighSpeedStudios">Google Play</a>
@@ -43,90 +52,180 @@
   </header>
 
   <main>
-    <section class="hero">
-      <div class="container">
-        <h1>Android apps built for speed, privacy, and everyday use.</h1>
-        <p>HighSpeedStudios designs focused, reliable tools — a PowerPoint viewer, document utilities, a faith app, and a full-featured all-in-one tunnel client. No clutter, no noise, just software that works.</p>
-        <div class="cta-row">
-          <a class="btn btn-badge" target="_blank" rel="noopener noreferrer" href="https://play.google.com/store/apps/developer?id=HighSpeedStudios">
-            <img class="gplay-badge" src="assets/google-play-badge.svg" alt="Get it on Google Play" />
-          </a>
-          <a class="btn btn-secondary" href="#apps">Browse our apps</a>
+    <section class="home-hero">
+      <div class="container home-hero-grid">
+        <div class="home-hero-copy">
+          <p class="eyebrow"><span class="eyebrow-dot"></span> Independent Android studio &middot; 4 apps on Google Play</p>
+          <h1>Android apps built for <span class="hl">speed</span>, privacy, and everyday use.</h1>
+          <p class="home-hero-sub">HighSpeedStudios designs focused, reliable tools &mdash; a PowerPoint viewer, document utilities, a faith app, and a full-featured all-in-one tunnel client. No clutter, no noise, just software that works.</p>
+          <div class="cta-row">
+            <a class="btn btn-badge" target="_blank" rel="noopener noreferrer" href="https://play.google.com/store/apps/developer?id=HighSpeedStudios">
+              <img class="gplay-badge" src="assets/google-play-badge.svg" alt="Get it on Google Play" width="146" height="56" />
+            </a>
+            <a class="btn btn-secondary btn-hero-secondary" href="#apps">Browse our apps</a>
+          </div>
+          <ul class="hero-points" aria-label="App highlights">
+            <li><i data-lucide="check"></i> No accounts</li>
+            <li><i data-lucide="check"></i> No paywalls</li>
+            <li><i data-lucide="check"></i> Free on Google Play</li>
+          </ul>
+        </div>
+
+        <div class="home-hero-art" aria-hidden="true">
+          <div class="hero-ring hero-ring-lg"></div>
+          <div class="hero-ring hero-ring-sm"></div>
+          <div class="hero-phone hero-phone-back">
+            <img src="assets/deckview/library.webp" alt="" width="540" height="1200" loading="eager" decoding="async" />
+          </div>
+          <div class="hero-phone hero-phone-front">
+            <img src="assets/customtunnel/home.webp" alt="" width="540" height="1200" fetchpriority="high" decoding="async" />
+          </div>
+          <div class="hero-float hero-float-apps">
+            <img src="assets/customtunnel/icon-192.png" alt="" width="36" height="36" />
+            <div>
+              <strong>4 focused apps</strong>
+              <span>One independent studio</span>
+            </div>
+          </div>
+          <div class="hero-float hero-float-proto">
+            <span class="hero-float-dot"></span>
+            <div>
+              <strong>9 protocols</strong>
+              <span>CustomTunnel VPN</span>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="section" id="apps">
+    <section class="home-stats" aria-label="HighSpeedStudios at a glance">
       <div class="container">
-        <h2>Our apps</h2>
-        <p class="lead">Four products, each built around a single clear purpose. All available on Google Play.</p>
-        <div class="apps-grid">
+        <div class="stat-strip">
+          <div class="stat-item">
+            <strong>4</strong>
+            <span>Android apps on Google Play</span>
+          </div>
+          <div class="stat-item">
+            <strong>9</strong>
+            <span>VPN protocols in one client</span>
+          </div>
+          <div class="stat-item">
+            <strong>0</strong>
+            <span>Accounts required to use them</span>
+          </div>
+          <div class="stat-item">
+            <strong>100%</strong>
+            <span>Free to use, supported by ads</span>
+          </div>
+        </div>
+      </div>
+    </section>
 
-          <article class="app-card">
-            <a href="deckview/"><img class="icon" src="assets/deckview/icon-192.png" alt="DeckView app icon" /></a>
-            <h3><a href="deckview/">DeckView: PPTX Slide Viewer</a></h3>
-            <div class="tag-row">
-              <span class="tag">Productivity</span>
-              <span class="tag">Offline</span>
-              <span class="tag">Free</span>
+    <section class="section home-apps" id="apps">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">The portfolio</p>
+            <h2>Four apps, each built around one clear job</h2>
+          </div>
+          <p class="lead">Every title is small, focused, and available on Google Play. Pick the tool that fits the task &mdash; or explore all four below.</p>
+        </div>
+
+        <div class="apps-grid home-apps-grid">
+
+          <article class="app-card home-app-card">
+            <div class="app-card-head">
+              <a href="deckview/" aria-label="DeckView: PPTX Slide Viewer"><img class="icon" src="assets/deckview/icon-192.png" alt="DeckView app icon" width="96" height="96" loading="lazy" /></a>
+              <div class="tag-row">
+                <span class="tag">Productivity</span>
+                <span class="tag">Offline</span>
+                <span class="tag">Free</span>
+              </div>
             </div>
-            <p>Open and present PowerPoint .pptx files on Android. Slides render on your phone with a landscape presentation mode, slide rail, zoom, and fullscreen — no account and no uploads.</p>
+            <h3><a href="deckview/">DeckView: PPTX Slide Viewer</a></h3>
+            <p>Open and present PowerPoint .pptx files on Android. Slides render on your phone with a landscape presentation mode, slide rail, zoom, and fullscreen &mdash; no account and no uploads.</p>
+            <ul class="app-highlights">
+              <li>Renders real .pptx slides on-device</li>
+              <li>Presentation mode with slide rail and zoom</li>
+              <li>No account and no file uploads</li>
+            </ul>
             <div class="card-foot">
               <a class="btn btn-badge" target="_blank" rel="noopener noreferrer" href="https://play.google.com/store/apps/details?id=com.deckview.pptxviewer">
-                <img class="gplay-badge" src="assets/google-play-badge.svg" alt="Get it on Google Play" />
+                <img class="gplay-badge" src="assets/google-play-badge.svg" alt="Get it on Google Play" width="146" height="56" loading="lazy" />
               </a>
-              <a class="details-link" href="deckview/">View details →</a>
+              <a class="details-link" href="deckview/">View details &rarr;</a>
             </div>
           </article>
 
-          <article class="app-card">
-            <a href="pdfiles-merger.html"><img class="icon" src="assets/pdfiles_merger.png" alt="PDFiles Merger app icon" /></a>
-            <h3><a href="pdfiles-merger.html">PDFiles Merger: Combine PDFs</a></h3>
-            <div class="tag-row">
-              <span class="tag">Productivity</span>
-              <span class="tag">Offline</span>
-              <span class="tag">Free</span>
+          <article class="app-card home-app-card">
+            <div class="app-card-head">
+              <a href="pdfiles-merger.html" aria-label="PDFiles Merger: Combine PDFs"><img class="icon" src="assets/pdfiles_merger.png" alt="PDFiles Merger app icon" width="96" height="96" loading="lazy" /></a>
+              <div class="tag-row">
+                <span class="tag">Productivity</span>
+                <span class="tag">Offline</span>
+                <span class="tag">Free</span>
+              </div>
             </div>
+            <h3><a href="pdfiles-merger.html">PDFiles Merger: Combine PDFs</a></h3>
             <p>Merge, split, and organize PDF files directly on your Android device. Fast, private, and works without uploading your documents to the cloud.</p>
+            <ul class="app-highlights">
+              <li>Merge, split, and organize PDFs on-device</li>
+              <li>Keeps documents off the cloud</li>
+              <li>Lightweight, fast, and free to use</li>
+            </ul>
             <div class="card-foot">
               <a class="btn btn-badge" target="_blank" rel="noopener noreferrer" href="https://play.google.com/store/apps/details?id=com.pdfmerger.app">
-                <img class="gplay-badge" src="assets/google-play-badge.svg" alt="Get it on Google Play" />
+                <img class="gplay-badge" src="assets/google-play-badge.svg" alt="Get it on Google Play" width="146" height="56" loading="lazy" />
               </a>
-              <a class="details-link" href="pdfiles-merger.html">View details →</a>
+              <a class="details-link" href="pdfiles-merger.html">View details &rarr;</a>
             </div>
           </article>
 
-          <article class="app-card">
-            <a href="onething-quran.html"><img class="icon" src="assets/onething_quran.png" alt="OneThing Quran app icon" /></a>
-            <h3><a href="onething-quran.html">OneThing Quran | القرآن الكريم</a></h3>
-            <div class="tag-row">
-              <span class="tag">Faith</span>
-              <span class="tag">Offline</span>
-              <span class="tag">Audio</span>
+          <article class="app-card home-app-card">
+            <div class="app-card-head">
+              <a href="onething-quran.html" aria-label="OneThing Quran"><img class="icon" src="assets/onething_quran.png" alt="OneThing Quran app icon" width="96" height="96" loading="lazy" /></a>
+              <div class="tag-row">
+                <span class="tag">Faith</span>
+                <span class="tag">Offline</span>
+                <span class="tag">Audio</span>
+              </div>
             </div>
+            <h3><a href="onething-quran.html">OneThing Quran | القرآن الكريم</a></h3>
             <p>Read and listen to the Holy Quran with translations, bookmarking, and a clean, distraction-free offline experience designed for daily use.</p>
+            <ul class="app-highlights">
+              <li>Complete Quran available offline</li>
+              <li>Audio recitation with highlighting</li>
+              <li>Bookmarks for daily reading</li>
+            </ul>
             <div class="card-foot">
               <a class="btn btn-badge" target="_blank" rel="noopener noreferrer" href="https://play.google.com/store/apps/details?id=com.onething.quran">
-                <img class="gplay-badge" src="assets/google-play-badge.svg" alt="Get it on Google Play" />
+                <img class="gplay-badge" src="assets/google-play-badge.svg" alt="Get it on Google Play" width="146" height="56" loading="lazy" />
               </a>
-              <a class="details-link" href="onething-quran.html">View details →</a>
+              <a class="details-link" href="onething-quran.html">View details &rarr;</a>
             </div>
           </article>
 
-          <article class="app-card">
-            <a href="customtunnel/"><img class="icon" src="assets/customtunnel/icon-192.png" alt="CustomTunnel VPN app icon" /></a>
-            <h3><a href="customtunnel/">CustomTunnel VPN: 9-Protocol VPN Client</a></h3>
-            <div class="tag-row">
-              <span class="tag">VPN</span>
-              <span class="tag">Privacy</span>
-              <span class="tag">9 protocols</span>
+          <article class="app-card home-app-card">
+            <div class="app-card-head">
+              <a href="customtunnel/" aria-label="CustomTunnel VPN"><img class="icon" src="assets/customtunnel/icon-192.png" alt="CustomTunnel VPN app icon" width="96" height="96" loading="lazy" /></a>
+              <div class="tag-row">
+                <span class="tag">VPN</span>
+                <span class="tag">Privacy</span>
+                <span class="tag">9 protocols</span>
+              </div>
             </div>
+            <h3><a href="customtunnel/">CustomTunnel VPN: 9-Protocol VPN Client</a></h3>
             <p>Bring your own server and connect through a real Android VPN interface. Supports SSH, VMess, VLESS, VLESS + REALITY, Trojan, Shadowsocks, WireGuard, Hysteria 2, and SlowDNS, with QR and share-link import, kill switch, and split tunneling.</p>
+            <ul class="app-highlights">
+              <li>Nine protocols in one Android VPN client</li>
+              <li>Import by QR code, share link, or subscription</li>
+              <li>Kill switch, DNS and routing controls</li>
+            </ul>
             <div class="card-foot">
               <a class="btn btn-badge" target="_blank" rel="noopener noreferrer" href="https://play.google.com/store/apps/details?id=com.customtunnel.aiotunnelvpn">
-                <img class="gplay-badge" src="assets/google-play-badge.svg" alt="Get it on Google Play" />
+                <img class="gplay-badge" src="assets/google-play-badge.svg" alt="Get it on Google Play" width="146" height="56" loading="lazy" />
               </a>
-              <a class="details-link" href="customtunnel/">View details →</a>
+              <a class="details-link" href="customtunnel/">View details &rarr;</a>
             </div>
           </article>
 
@@ -134,40 +233,201 @@
       </div>
     </section>
 
-    <section class="section" id="about">
-      <div class="container">
-        <h2>Why HighSpeedStudios</h2>
-        <p class="lead">We keep our apps small, focused, and respectful of your data.</p>
-        <div class="features-grid">
-          <div class="feature">
+    <section class="home-spotlight" aria-labelledby="spotlight-title">
+      <div class="container home-spotlight-grid">
+        <div class="home-spotlight-copy">
+          <p class="ct-kicker"><img src="assets/customtunnel/icon-192.png" alt="" width="34" height="34" loading="lazy" /> Featured app &middot; CustomTunnel VPN</p>
+          <h2 id="spotlight-title">Your server. Nine protocols. One Android VPN client.</h2>
+          <p>Bring your own SSH, Xray, WireGuard, Hysteria 2, or SlowDNS server and connect through a real Android VPN interface. Import nodes by QR code or share link, then manage routing, DNS, and logs from one clean screen.</p>
+          <ul class="protocol-chips" aria-label="Supported protocols">
+            <li>SSH</li>
+            <li>VMess</li>
+            <li>VLESS</li>
+            <li>VLESS + REALITY</li>
+            <li>Trojan</li>
+            <li>Shadowsocks</li>
+            <li>WireGuard</li>
+            <li>Hysteria 2</li>
+            <li>SlowDNS</li>
+          </ul>
+          <div class="cta-row">
+            <a class="btn btn-badge" target="_blank" rel="noopener noreferrer" href="https://play.google.com/store/apps/details?id=com.customtunnel.aiotunnelvpn">
+              <img class="gplay-badge" src="assets/google-play-badge.svg" alt="Get CustomTunnel VPN on Google Play" width="146" height="56" loading="lazy" />
+            </a>
+            <a class="btn btn-spotlight" href="customtunnel/">Explore CustomTunnel VPN &rarr;</a>
+          </div>
+          <p class="home-spotlight-note">Core tunneling is free. Optional 6-hour Pro Pass unlocks extra tools &middot; No account required.</p>
+        </div>
+        <div class="home-spotlight-art" aria-hidden="true">
+          <div class="spot-phone spot-phone-b">
+            <img src="assets/customtunnel/nodes.webp" alt="" width="540" height="1200" loading="lazy" decoding="async" />
+          </div>
+          <div class="spot-phone spot-phone-a">
+            <img src="assets/customtunnel/home.webp" alt="" width="540" height="1200" loading="lazy" decoding="async" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section home-about" id="about">
+      <div class="container home-about-grid">
+        <div class="home-about-intro">
+          <p class="eyebrow">Why HighSpeedStudios</p>
+          <h2>A small studio with one rule: respect the user.</h2>
+          <p class="lead">We keep our apps small, focused, and respectful of your data. No bloat, no dark patterns, no subscriptions.</p>
+          <div class="promise-card">
             <i data-lucide="shield-check" class="ico"></i>
-            <h4>We respect your data</h4>
+            <strong>Privacy by default</strong>
             <p>Configs and credentials stay encrypted on your device. We do not sell data, run accounts, or keep browsing history.</p>
+            <a href="privacy-policy.html">Read our privacy policy &rarr;</a>
           </div>
-          <div class="feature">
-            <i data-lucide="gift" class="ico"></i>
-            <h4>Free, no paywalls</h4>
-            <p>Every app is free to use and supported by advertising. No subscriptions, no locked features, no surprises.</p>
+        </div>
+        <div class="principles-grid">
+          <div class="principle">
+            <span class="principle-num">01</span>
+            <div>
+              <h3>We respect your data</h3>
+              <p>Configs and credentials stay encrypted on your device. We do not sell data, run accounts, or keep browsing history.</p>
+            </div>
           </div>
-          <div class="feature">
-            <i data-lucide="layout-template" class="ico"></i>
-            <h4>Clean and focused</h4>
-            <p>One clear purpose per app, no clutter and no dark patterns. Just software that does its job well.</p>
+          <div class="principle">
+            <span class="principle-num">02</span>
+            <div>
+              <h3>Free, no paywalls</h3>
+              <p>Every app is free to use and supported by advertising. No subscriptions, no locked features, no surprises.</p>
+            </div>
           </div>
-          <div class="feature">
-            <i data-lucide="zap" class="ico"></i>
-            <h4>Lightweight and fast</h4>
-            <p>Small installs and native code mean our apps open quickly and stay easy on battery and memory.</p>
+          <div class="principle">
+            <span class="principle-num">03</span>
+            <div>
+              <h3>Clean and focused</h3>
+              <p>One clear purpose per app, no clutter and no dark patterns. Just software that does its job well.</p>
+            </div>
           </div>
-          <div class="feature">
-            <i data-lucide="user-x" class="ico"></i>
-            <h4>No account required</h4>
-            <p>Nothing to register, nothing to remember. Your data stays with you, not on our servers.</p>
+          <div class="principle">
+            <span class="principle-num">04</span>
+            <div>
+              <h3>Lightweight and fast</h3>
+              <p>Small installs and native code mean our apps open quickly and stay easy on battery and memory.</p>
+            </div>
           </div>
-          <div class="feature">
-            <i data-lucide="heart-handshake" class="ico"></i>
-            <h4>Built to be reliable</h4>
-            <p>We maintain what we ship and rely on open standards, so our apps keep working for the long run.</p>
+          <div class="principle">
+            <span class="principle-num">05</span>
+            <div>
+              <h3>No account required</h3>
+              <p>Nothing to register, nothing to remember. Your data stays with you, not on our servers.</p>
+            </div>
+          </div>
+          <div class="principle">
+            <span class="principle-num">06</span>
+            <div>
+              <h3>Built to be reliable</h3>
+              <p>We maintain what we ship and rely on open standards, so our apps keep working for the long run.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section home-guides" id="guides">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Guides &amp; answers</p>
+            <h2>Useful reading before you install</h2>
+          </div>
+          <p class="lead">Practical setup notes and fixes for Android VPNs, PowerPoint files, and everyday document tasks.</p>
+        </div>
+        <div class="guides-grid">
+          <a class="guide-card" href="customtunnel/ssh-tunnel-android/">
+            <span class="guide-tag">CustomTunnel VPN</span>
+            <h3>How to create an SSH tunnel on Android</h3>
+            <p>Add your SSH server, choose a protocol, route all apps or just some, and connect through a real Android VPN interface &mdash; no root needed.</p>
+            <span class="guide-link">Read guide &rarr;</span>
+          </a>
+          <a class="guide-card" href="customtunnel/vless-vs-vmess/">
+            <span class="guide-tag">CustomTunnel VPN</span>
+            <h3>VLESS vs VMess: which should you use?</h3>
+            <p>Both run through Xray. Compare speed, encryption, REALITY support, and compatibility before you configure your next node.</p>
+            <span class="guide-link">Read guide &rarr;</span>
+          </a>
+          <a class="guide-card" href="customtunnel/wireguard-vs-openvpn-android/">
+            <span class="guide-tag">CustomTunnel VPN</span>
+            <h3>WireGuard vs OpenVPN on Android</h3>
+            <p>A practical comparison of speed, battery life, connection time, and compatibility so you can pick the better protocol.</p>
+            <span class="guide-link">Read guide &rarr;</span>
+          </a>
+          <a class="guide-card" href="deckview/open-pptx-on-android/">
+            <span class="guide-tag guide-tag-alt">DeckView</span>
+            <h3>How to open a PPTX file on Android</h3>
+            <p>Three working ways to open a .pptx on your phone, plus what to do when no app will open it.</p>
+            <span class="guide-link">Read guide &rarr;</span>
+          </a>
+          <a class="guide-card" href="deckview/present-pptx-from-phone/">
+            <span class="guide-tag guide-tag-alt">DeckView</span>
+            <h3>Present a PowerPoint from your phone</h3>
+            <p>Turn your Android phone into a confident presentation tool with landscape mode, fullscreen, slide rail, and zoom.</p>
+            <span class="guide-link">Read guide &rarr;</span>
+          </a>
+          <a class="guide-card" href="deckview/view-powerpoint-without-office/">
+            <span class="guide-tag guide-tag-alt">DeckView</span>
+            <h3>View PowerPoint without Microsoft Office</h3>
+            <p>No Microsoft 365? See how offline viewers and Google Slides handle .pptx files, and what each does with your deck.</p>
+            <span class="guide-link">Read guide &rarr;</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section home-faq" aria-labelledby="faq-title">
+      <div class="container home-faq-grid">
+        <div class="home-faq-intro">
+          <p class="eyebrow">FAQ</p>
+          <h2 id="faq-title">Questions, answered</h2>
+          <p class="lead">Quick answers about the apps, pricing, and privacy. Still curious? <a href="mailto:moodesigner.99@gmail.com">Email us</a>.</p>
+        </div>
+        <div class="home-faq-list">
+          <details class="faq-details" open>
+            <summary>What apps does HighSpeedStudios make?</summary>
+            <p>HighSpeedStudios publishes four Android apps on Google Play: CustomTunnel VPN, DeckView: PPTX Slide Viewer, PDFiles Merger, and OneThing Quran. Each app is built around one clear purpose.</p>
+          </details>
+          <details class="faq-details">
+            <summary>Are the apps free to use?</summary>
+            <p>Yes. Every app is free to download and use, supported by advertising. There are no subscriptions or mandatory paywalls. CustomTunnel VPN also offers an optional 6-hour Pro Pass for extra tools when you choose to unlock it.</p>
+          </details>
+          <details class="faq-details">
+            <summary>Do I need an account to use the apps?</summary>
+            <p>No. None of our apps require an account, sign-up, or login. Your files, settings, and profiles stay on your device.</p>
+          </details>
+          <details class="faq-details">
+            <summary>Which app should I use for VPN tunneling?</summary>
+            <p>CustomTunnel VPN is our VPN client. It supports nine protocols &mdash; SSH, VMess, VLESS, VLESS + REALITY, Trojan, Shadowsocks, WireGuard, Hysteria 2, and SlowDNS &mdash; and connects to a server you provide. See the <a href="customtunnel/">CustomTunnel VPN page</a> for details.</p>
+          </details>
+          <details class="faq-details">
+            <summary>Do the apps work offline?</summary>
+            <p>DeckView, PDFiles Merger, and OneThing Quran work on-device and do not need an internet connection for their core features. CustomTunnel VPN needs a connection to your configured server, while its settings and saved profiles stay on your phone.</p>
+          </details>
+          <details class="faq-details">
+            <summary>Where can I download the apps?</summary>
+            <p>All four apps are available on Google Play from the <a target="_blank" rel="noopener noreferrer" href="https://play.google.com/store/apps/developer?id=HighSpeedStudios">HighSpeedStudios developer page</a>. Use the Google Play badge on this page or visit the app pages above for direct store links.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="home-cta">
+      <div class="container">
+        <div class="home-cta-panel">
+          <div class="home-cta-copy">
+            <p class="eyebrow eyebrow-dark"><span class="eyebrow-dot"></span> Available on Google Play</p>
+            <h2>Four focused apps. No accounts. No clutter.</h2>
+            <p>Download any HighSpeedStudios app from Google Play, or explore the app pages for screenshots, feature lists, and setup guides.</p>
+          </div>
+          <div class="home-cta-actions">
+            <a class="btn btn-badge cta-badge-tile" target="_blank" rel="noopener noreferrer" href="https://play.google.com/store/apps/developer?id=HighSpeedStudios">
+              <img class="gplay-badge" src="assets/google-play-badge.svg" alt="Get it on Google Play" width="146" height="56" loading="lazy" />
+            </a>
+            <a class="btn btn-cta-secondary" href="#guides">Explore the guides &rarr;</a>
           </div>
         </div>
       </div>
@@ -256,6 +516,60 @@
           { "@type": "ListItem", "position": 2, "url": "https://highspeedstudios.space/pdfiles-merger.html", "name": "PDFiles Merger" },
           { "@type": "ListItem", "position": 3, "url": "https://highspeedstudios.space/onething-quran.html", "name": "OneThing Quran" },
           { "@type": "ListItem", "position": 4, "url": "https://highspeedstudios.space/customtunnel/", "name": "CustomTunnel VPN: 9-Protocol VPN Client for Android" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://highspeedstudios.space/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What apps does HighSpeedStudios make?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "HighSpeedStudios publishes four Android apps on Google Play: CustomTunnel VPN, DeckView: PPTX Slide Viewer, PDFiles Merger, and OneThing Quran. Each app is built around one clear purpose."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are the apps free to use?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Every app is free to download and use, supported by advertising. There are no subscriptions or mandatory paywalls. CustomTunnel VPN also offers an optional 6-hour Pro Pass for extra tools when you choose to unlock it."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need an account to use the apps?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. None of our apps require an account, sign-up, or login. Your files, settings, and profiles stay on your device."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which app should I use for VPN tunneling?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "CustomTunnel VPN is our VPN client. It supports nine protocols — SSH, VMess, VLESS, VLESS + REALITY, Trojan, Shadowsocks, WireGuard, Hysteria 2, and SlowDNS — and connects to a server you provide."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do the apps work offline?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "DeckView, PDFiles Merger, and OneThing Quran work on-device and do not need an internet connection for their core features. CustomTunnel VPN needs a connection to your configured server, while its settings and saved profiles stay on your phone."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Where can I download the apps?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "All four apps are available on Google Play from the HighSpeedStudios developer page. Use the Google Play badge on this page or visit the app pages on this site for direct store links."
+            }
+          }
         ]
       }
     ]
